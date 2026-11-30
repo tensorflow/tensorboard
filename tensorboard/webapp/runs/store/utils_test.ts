@@ -64,11 +64,11 @@ describe('run store utils test', () => {
         );
 
         expect(actual.matches).toEqual({
-          eid1: [
+          ['eid1']: [
             buildRun({id: 'eid1/alpha', name: 'alpha'}),
             buildRun({id: 'eid1/beta', name: 'beta'}),
           ],
-          eid2: [
+          ['eid2']: [
             buildRun({id: 'eid2/beta', name: 'beta'}),
             buildRun({id: 'eid2/gamma', name: 'gamma'}),
           ],
@@ -140,7 +140,7 @@ describe('run store utils test', () => {
 
         expect(actual).toEqual({
           matches: {
-            pseudo_group: [
+            ['pseudo_group']: [
               buildRun({id: 'eid1/alpha', name: 'foo1bar1'}),
               buildRun({id: 'eid1/beta', name: 'foo1bar2'}),
               buildRun({id: 'eid2/beta', name: 'foo2bar1'}),
@@ -256,8 +256,8 @@ describe('run store utils test', () => {
             'eid2/gamma': 'eid2',
           },
           {
-            eid1: 'experiment1',
-            eid2: 'expiriment2',
+            ['eid1']: 'experiment1',
+            ['eid2']: 'expiriment2',
           }
         );
         expect(actual).toEqual({
@@ -282,8 +282,8 @@ describe('run store utils test', () => {
             'eid2/gamma': 'eid2',
           },
           {
-            eid1: 'experiment1',
-            eid2: 'expiriment2',
+            ['eid1']: 'experiment1',
+            ['eid2']: 'expiriment2',
           }
         );
         expect(actual).toEqual({
@@ -333,15 +333,15 @@ describe('run store utils test', () => {
             'eid3/theta': 'eid3',
           },
           {
-            eid1: 'foobar',
-            eid2: 'bar',
-            eid3: 'foodoo',
+            ['eid1']: 'foobar',
+            ['eid2']: 'bar',
+            ['eid3']: 'foodoo',
           }
         );
 
         expect(actual).toEqual({
           matches: {
-            pseudo_group: [
+            ['pseudo_group']: [
               buildRun({id: 'eid1/alpha', name: 'foo1bar1'}),
               buildRun({id: 'eid1/beta', name: 'foo1bar2'}),
               buildRun({id: 'eid3/theta', name: 'theta'}),
@@ -374,10 +374,10 @@ describe('run store utils test', () => {
             'eid4/gamma': 'eid4',
           },
           {
-            eid1: 'foo1bar',
-            eid2: 'foo2bar',
-            eid3: 'foo1bar',
-            eid4: 'theta',
+            ['eid1']: 'foo1bar',
+            ['eid2']: 'foo2bar',
+            ['eid3']: 'foo1bar',
+            ['eid4']: 'theta',
           }
         );
 
@@ -418,10 +418,10 @@ describe('run store utils test', () => {
             'eid4/gamma': 'eid4',
           },
           {
-            eid1: 'foo1bar1',
-            eid2: 'foo2bar1',
-            eid3: 'foo1bar2',
-            eid4: 'theta',
+            ['eid1']: 'foo1bar1',
+            ['eid2']: 'foo2bar1',
+            ['eid3']: 'foo1bar2',
+            ['eid4']: 'theta',
           }
         );
 
@@ -455,14 +455,14 @@ describe('run store utils test', () => {
             'eid3/alpha': 'eid3',
           },
           {
-            eid1: '20261015T143202',
-            eid2: '20261021T155814',
-            eid3: '20261015T010521',
+            ['eid1']: '20261015T143202',
+            ['eid2']: '20261021T155814',
+            ['eid3']: '20261015T010521',
           },
           {
-            eid1: 'heads16',
-            eid2: 'heads16_resumed',
-            eid3: 'baseline',
+            ['eid1']: 'heads16',
+            ['eid2']: 'heads16_resumed',
+            ['eid3']: 'baseline',
           }
         );
 
@@ -492,13 +492,13 @@ describe('run store utils test', () => {
             'eid3/alpha': 'eid3',
           },
           {
-            eid1: 'foo1',
-            eid2: 'foo2',
-            eid3: 'bar',
+            ['eid1']: 'foo1',
+            ['eid2']: 'foo2',
+            ['eid3']: 'bar',
           },
           {
-            eid1: 'foo2',
-            eid2: 'no_match',
+            ['eid1']: 'foo2',
+            ['eid2']: 'no_match',
           }
         );
 
@@ -528,14 +528,14 @@ describe('run store utils test', () => {
           },
           {},
           {
-            eid1: 'foo',
-            eid2: 'bar',
+            ['eid1']: 'foo',
+            ['eid2']: 'bar',
           }
         );
 
         expect(actual).toEqual({
           matches: {
-            pseudo_group: [buildRun({id: 'eid1/alpha', name: 'alpha'})],
+            ['pseudo_group']: [buildRun({id: 'eid1/alpha', name: 'alpha'})],
           },
           nonMatches: [buildRun({id: 'eid2/alpha', name: 'alpha'})],
         });
