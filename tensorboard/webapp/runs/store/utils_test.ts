@@ -64,11 +64,11 @@ describe('run store utils test', () => {
         );
 
         expect(actual.matches).toEqual({
-          eid1: [
+          ['eid1']: [
             buildRun({id: 'eid1/alpha', name: 'alpha'}),
             buildRun({id: 'eid1/beta', name: 'beta'}),
           ],
-          eid2: [
+          ['eid2']: [
             buildRun({id: 'eid2/beta', name: 'beta'}),
             buildRun({id: 'eid2/gamma', name: 'gamma'}),
           ],
@@ -140,7 +140,7 @@ describe('run store utils test', () => {
 
         expect(actual).toEqual({
           matches: {
-            pseudo_group: [
+            ['pseudo_group']: [
               buildRun({id: 'eid1/alpha', name: 'foo1bar1'}),
               buildRun({id: 'eid1/beta', name: 'foo1bar2'}),
               buildRun({id: 'eid2/beta', name: 'foo2bar1'}),
@@ -256,8 +256,8 @@ describe('run store utils test', () => {
             'eid2/gamma': 'eid2',
           },
           {
-            eid1: 'experiment1',
-            eid2: 'expiriment2',
+            ['eid1']: 'experiment1',
+            ['eid2']: 'expiriment2',
           }
         );
         expect(actual).toEqual({
@@ -282,8 +282,8 @@ describe('run store utils test', () => {
             'eid2/gamma': 'eid2',
           },
           {
-            eid1: 'experiment1',
-            eid2: 'expiriment2',
+            ['eid1']: 'experiment1',
+            ['eid2']: 'expiriment2',
           }
         );
         expect(actual).toEqual({
@@ -333,15 +333,15 @@ describe('run store utils test', () => {
             'eid3/theta': 'eid3',
           },
           {
-            eid1: 'foobar',
-            eid2: 'bar',
-            eid3: 'foodoo',
+            ['eid1']: 'foobar',
+            ['eid2']: 'bar',
+            ['eid3']: 'foodoo',
           }
         );
 
         expect(actual).toEqual({
           matches: {
-            pseudo_group: [
+            ['pseudo_group']: [
               buildRun({id: 'eid1/alpha', name: 'foo1bar1'}),
               buildRun({id: 'eid1/beta', name: 'foo1bar2'}),
               buildRun({id: 'eid3/theta', name: 'theta'}),
@@ -374,10 +374,10 @@ describe('run store utils test', () => {
             'eid4/gamma': 'eid4',
           },
           {
-            eid1: 'foo1bar',
-            eid2: 'foo2bar',
-            eid3: 'foo1bar',
-            eid4: 'theta',
+            ['eid1']: 'foo1bar',
+            ['eid2']: 'foo2bar',
+            ['eid3']: 'foo1bar',
+            ['eid4']: 'theta',
           }
         );
 
@@ -418,10 +418,10 @@ describe('run store utils test', () => {
             'eid4/gamma': 'eid4',
           },
           {
-            eid1: 'foo1bar1',
-            eid2: 'foo2bar1',
-            eid3: 'foo1bar2',
-            eid4: 'theta',
+            ['eid1']: 'foo1bar1',
+            ['eid2']: 'foo2bar1',
+            ['eid3']: 'foo1bar2',
+            ['eid4']: 'theta',
           }
         );
 
@@ -438,6 +438,106 @@ describe('run store utils test', () => {
             '["1","2"]': [buildRun({id: 'eid3/alpha', name: 'theta'})],
           },
           nonMatches: [buildRun({id: 'eid4/gamma', name: 'foo3bar'})],
+        });
+      });
+
+      it('groups runs by experiment alias when available', () => {
+        const actual = groupRuns(
+          {key: GroupByKey.REGEX_BY_EXP, regexString: '^([^_]+)'},
+          [
+            buildRun({id: 'eid1/alpha', name: 'alpha'}),
+            buildRun({id: 'eid2/alpha', name: 'alpha'}),
+            buildRun({id: 'eid3/alpha', name: 'alpha'}),
+          ],
+          {
+            'eid1/alpha': 'eid1',
+            'eid2/alpha': 'eid2',
+            'eid3/alpha': 'eid3',
+          },
+          {
+            ['eid1']: '20261015T143202',
+            ['eid2']: '20261021T155814',
+            ['eid3']: '20261015T010521',
+          },
+          {
+            ['eid1']: 'heads16',
+            ['eid2']: 'heads16_resumed',
+            ['eid3']: 'baseline',
+          }
+        );
+
+        expect(actual).toEqual({
+          matches: {
+            '["heads16"]': [
+              buildRun({id: 'eid1/alpha', name: 'alpha'}),
+              buildRun({id: 'eid2/alpha', name: 'alpha'}),
+            ],
+            '["baseline"]': [buildRun({id: 'eid3/alpha', name: 'alpha'})],
+          },
+          nonMatches: [],
+        });
+      });
+
+      it('falls back to experiment name when the alias does not match', () => {
+        const actual = groupRuns(
+          {key: GroupByKey.REGEX_BY_EXP, regexString: 'foo(\\d+)'},
+          [
+            buildRun({id: 'eid1/alpha', name: 'alpha'}),
+            buildRun({id: 'eid2/alpha', name: 'alpha'}),
+            buildRun({id: 'eid3/alpha', name: 'alpha'}),
+          ],
+          {
+            'eid1/alpha': 'eid1',
+            'eid2/alpha': 'eid2',
+            'eid3/alpha': 'eid3',
+          },
+          {
+            ['eid1']: 'foo1',
+            ['eid2']: 'foo2',
+            ['eid3']: 'bar',
+          },
+          {
+            ['eid1']: 'foo2',
+            ['eid2']: 'no_match',
+          }
+        );
+
+        expect(actual).toEqual({
+          matches: {
+            '["2"]': [
+              // Alias "foo2" takes precedence over name "foo1".
+              buildRun({id: 'eid1/alpha', name: 'alpha'}),
+              // Alias does not match, so the name "foo2" is used.
+              buildRun({id: 'eid2/alpha', name: 'alpha'}),
+            ],
+          },
+          nonMatches: [buildRun({id: 'eid3/alpha', name: 'alpha'})],
+        });
+      });
+
+      it('groups runs by experiment alias when no names are provided', () => {
+        const actual = groupRuns(
+          {key: GroupByKey.REGEX_BY_EXP, regexString: 'foo'},
+          [
+            buildRun({id: 'eid1/alpha', name: 'alpha'}),
+            buildRun({id: 'eid2/alpha', name: 'alpha'}),
+          ],
+          {
+            'eid1/alpha': 'eid1',
+            'eid2/alpha': 'eid2',
+          },
+          {},
+          {
+            ['eid1']: 'foo',
+            ['eid2']: 'bar',
+          }
+        );
+
+        expect(actual).toEqual({
+          matches: {
+            ['pseudo_group']: [buildRun({id: 'eid1/alpha', name: 'alpha'})],
+          },
+          nonMatches: [buildRun({id: 'eid2/alpha', name: 'alpha'})],
         });
       });
     });
