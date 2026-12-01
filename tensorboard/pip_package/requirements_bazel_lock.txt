@@ -5,7 +5,7 @@ absl-py==2.5.0 \
     --hash=sha256:0f17b89f2a4eaaedc4f28c622998aa690564b3012a396a4ffad0821007fe03ba
     # via
     #   -r requirements.txt
-    #   keras-nightly
+    #   keras
     #   tensorflow
 astunparse==1.6.3 \
     --hash=sha256:5ad93a8456f0d084c3456d059fd9a92cce667963232cbf763eac3bc5b7940872 \
@@ -423,7 +423,7 @@ h5py==3.14.0 \
     --hash=sha256:f30dbc58f2a0efeec6c8836c97f6c94afd769023f44e2bb0ed7b17a16ec46088 \
     --hash=sha256:f5cc1601e78027cedfec6dd50efb4802f018551754191aeb58d948bd3ec3bd7a
     # via
-    #   keras-nightly
+    #   keras
     #   tensorflow
 idna==3.18 \
     --hash=sha256:7f952cbe720b688055e3f87de14f5c3e5fdaa8bc3928985c4077ca689de849a2 \
@@ -439,9 +439,9 @@ jmespath==1.1.0 \
     # via
     #   boto3
     #   botocore
-keras-nightly==3.12.0.dev2025100703 \
-    --hash=sha256:6b9dfb3814d707abf5555f56268f072daec13f2540da3aeeb7531a819ebb4567 \
-    --hash=sha256:e29434e49bac3360f86af6e1548d94b0a2fda4e793685bc43b49867132ab16e5
+keras==3.12.4 \
+    --hash=sha256:4b192bc123854d5b70ccd07c79a77119fe20deb79ddd02c4c73f821bd838b1b3 \
+    --hash=sha256:5570a3136a202ce1ea3956a697f3b085d2ab22e1102742cb22a3c6039c8db38e
     # via tensorflow
 libclang==18.1.1 \
     --hash=sha256:0b2e143f0fac830156feb56f9231ff8338c20aecfe72b4ffe96f19e5a1dbb69a \
@@ -605,7 +605,7 @@ ml-dtypes==0.5.4 \
     --hash=sha256:d81fdb088defa30eb37bf390bb7dde35d3a83ec112ac8e33d75ab28cc29dd8b0 \
     --hash=sha256:f21c9219ef48ca5ee78402d5cc831bd58ea27ce89beda894428bc67a52da5328
     # via
-    #   keras-nightly
+    #   keras
     #   tensorflow
 moto==4.2.14 \
     --hash=sha256:6d242dbbabe925bb385ddb6958449e5c827670b13b8e153ed63f91dbdb50372c \
@@ -618,7 +618,7 @@ mypy-extensions==1.1.0 \
 namex==0.1.0 \
     --hash=sha256:117f03ccd302cc48e3f5c58a296838f6b89c83455ab8683a1e85f2a430aa4306 \
     --hash=sha256:e2012a474502f1e2251267062aae3114611f07df4224b6e06334c57b0f2ce87c
-    # via keras-nightly
+    # via keras
 numpy==2.2.6 \
     --hash=sha256:038613e9fb8c72b0a41f025a7e4c3f0b7a1b5d768ece4796b674c8f3fe13efff \
     --hash=sha256:0678000bb9ac1475cd454c6b8c799206af8107e310843532b04d49649c717a47 \
@@ -678,7 +678,7 @@ numpy==2.2.6 \
     # via
     #   -r requirements.txt
     #   h5py
-    #   keras-nightly
+    #   keras
     #   ml-dtypes
     #   pandas
     #   tensorflow
@@ -785,14 +785,14 @@ optree==0.19.1 \
     --hash=sha256:f61a01ed9991193ed6f3db8e956ede05218190a32ca2ddfb71cfc40c8daba1d5 \
     --hash=sha256:f658fa46305b2bdccdc5bb2cb07818aeaef88a1085499deda5be48a0a58d2971 \
     --hash=sha256:fff5fd89a9b333d91a05a7ca2e66c8e6632d0bdbc94c1725a341b77001f09511
-    # via keras-nightly
+    # via keras
 packaging==26.2 \
     --hash=sha256:5fc45236b9446107ff2415ce77c807cee2862cb6fac22b8a73826d0693b0980e \
     --hash=sha256:ff452ff5a3e828ce110190feff1178bb1f2ea2281fa2075aadb987c2fb221661
     # via
     #   -r requirements.txt
     #   black
-    #   keras-nightly
+    #   keras
     #   tensorflow
     #   wheel
 pandas==2.3.3 \
@@ -1090,7 +1090,7 @@ responses==0.26.2 \
 rich==15.0.0 \
     --hash=sha256:33bd4ef74232fb73fe9279a257718407f169c09b78a87ad3d296f548e27de0bb \
     --hash=sha256:edd07a4824c6b40189fb7ac9bc4c52536e9780fbbfbddf6f1e2502c31b068c36
-    # via keras-nightly
+    # via keras
 s3transfer==0.10.4 \
     --hash=sha256:244a76a24355363a68164241438de1b72f8781664920260c48465896b712a41e \
     --hash=sha256:29edc09801743c21eb5ecbc617a152df41d3c287f67b615f73e5f750583666a7
@@ -1112,27 +1112,27 @@ tensorboard-data-server==0.7.2 \
     --hash=sha256:9fe5d24221b29625dbc7328b0436ca7fc1c23de4acf4d272f1180856e32f9f60 \
     --hash=sha256:ef687163c24185ae9754ed5650eb5bc4d84ff257aabdc33f0cc6f74d8ba54530
     # via -r requirements.txt
-tensorflow==2.22.0rc0 \
-    --hash=sha256:169de6519ec320139f67bf1ab063abcdfd314c874daf0285c450184c4412d4d2 \
-    --hash=sha256:1b196dfc40deaa2bf69dfd30c6219ae9fab4e0458f0b03798a2516ec2b7314c4 \
-    --hash=sha256:1c9f5f845ff306372828bf081a7367a771cbd6cb9d0ae1350bf3463fb2c849a5 \
-    --hash=sha256:1ec9395ba9fa69a03deba4f30db3b923eb8c8e8797dbef520ec732020b98e35c \
-    --hash=sha256:3faf349bb14e71473f1ee87d081b973892ccfce0268aed12ce133767a5edbc0c \
-    --hash=sha256:4ffb36fe2a7ba04b36d4f7cfc9df84a1e7d007a33e5989cf665b3ab04050e37e \
-    --hash=sha256:5185c2ad9554b5c3a3c6d1717a5749e017231adb381dda826f720d208ca7fbdb \
-    --hash=sha256:525b0ed004a1e1373a329e84aca8329c89556e89731da7ba9f4d5025b2d6ad22 \
-    --hash=sha256:6370038ad9ebe999cf5a1c81f774415327d0224d5f5131fe7855cd0970561176 \
-    --hash=sha256:7600251aa4c472976ccf32f80ac844cf20ae09d8b8d2d402d6e71fb256575e24 \
-    --hash=sha256:80696722effe8be39831612fbfbe2821e56bfcdbe775341aa61b716cdaf595aa \
-    --hash=sha256:8f522b074a1dc74c4eaa90bab5c9f8223610b45348f95f2f2c10494e6ec16a84 \
-    --hash=sha256:a3b05c53dca4ff65edaf53994b85f9d90c4c3d1ffa6ec8667e333e11cfe7bc7f \
-    --hash=sha256:b5bf07b0c7b834eb3dfe35aacb94a1b03b1b6e1a54a18bcb562b0512f2e26e09 \
-    --hash=sha256:c3910219e57acf584437376433e020e6f662c0de1c9862819f62b863e2149da8 \
-    --hash=sha256:ce5a28251457053a01e6d9acba03452257b7da01105d98ad16718700fe445deb \
-    --hash=sha256:d4a481d44ae36b74b6240e6eda12b9a8657b07def135967fe3f6bedfafef17e8 \
-    --hash=sha256:ec9e2dc378533853c1ce98b4cb5fe1eb316aba587be77327810e339c9c6b0924 \
-    --hash=sha256:f3667f4f5d26c71e3e773b9cbca03443091b2b65c31e0ecb6c4e750a7d300299 \
-    --hash=sha256:f9875aebca660496ee7a3cfa058a2a741dcd3eccb9d88a1afdeb551d2109092a
+tensorflow==2.22.0 \
+    --hash=sha256:2b51969669f44c48d164509697586715156bb1dd83743d121ae6c42f7a6b97ab \
+    --hash=sha256:36e66974837bec1d19ffc5759f17c1d205fc3cfae985c42fde486a1610399b94 \
+    --hash=sha256:402c258afcaef360b3fbd658057a36b61726468c663db7263629b8df600b64d3 \
+    --hash=sha256:464a0d01e5960f36f9757bbbe9445c3e93abf60b8d7b1c91aa94065a3c58babd \
+    --hash=sha256:46503add5f5fd13f00d21de1e80590f0aaa8e27011066809416d51e575d38a4e \
+    --hash=sha256:4ea4bbc504d6c1018b5c39ff9a5ba40c8f308daeec6e0d536abe6ff21b874525 \
+    --hash=sha256:5509ce3752220d2225b06a4f550cb17a37a6d0efc0e07c6ba527ba33e8c2cffc \
+    --hash=sha256:582a6dce72f9dc1b6f9e975ecc95244535ad430aa424b4355f8e972d8d9d24ed \
+    --hash=sha256:80ac2e5d46afc33169f28a8a3529aff95e013ca6d122cd4b340c41a643ba3906 \
+    --hash=sha256:846a8605257ec92fb951298715e93c56def5c098eaedb79a9b0656f448c4c163 \
+    --hash=sha256:9a86a175f3dc1cff8f550a861fe40fae4eb2c161cc300e7afb236433bc838e48 \
+    --hash=sha256:a4ca2434700bb243933f0ccbe149cd945afb170c8baf083608604329a2ecdb6b \
+    --hash=sha256:ab6d7f097da34647b41abdcb4ae4cdf95ae02d440e74fb8749504606b885f848 \
+    --hash=sha256:adc0b35722225daf0042c1f5f1f06bf21c536acb45aba54bf51229a8cc0cece8 \
+    --hash=sha256:b5b57697490310f8fc178a8c86d6d5522eba5f141ba7ee198a1b3980365be516 \
+    --hash=sha256:b7e0a29bb16a768395d0288b53f4a1a275b87e5906e069ad919f305dd0ac99ba \
+    --hash=sha256:bfcf394a1e3f57bb07e78bc1ced410e6b6e3107e884d35ca72ff31c7c08474ad \
+    --hash=sha256:e0f6d4052a55509cf80485ff3062c2a2234b4927a75bad02944619811f28ca94 \
+    --hash=sha256:e40dbb10ba3aa4e7e468454d46d79d86c5cb54df775e79082a21bbefc8aa849d \
+    --hash=sha256:f27fe0cc44131c88943ab59a1b3f9339c0be7c9b83b8540b547387c8900c7dae
     # via -r requirements_bazel.in
 termcolor==3.3.0 \
     --hash=sha256:348871ca648ec6a9a983a13ab626c0acce02f515b9e1983332b17af7979521c5 \
