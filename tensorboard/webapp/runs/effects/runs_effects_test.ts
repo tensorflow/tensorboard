@@ -479,7 +479,7 @@ describe('runs_effects', () => {
             experimentIds: ['foo'],
             runsForAllExperiments: [...createFooRuns()],
             newRuns: {},
-            expNameByExpId: {foo: 'exp1'},
+            expNameByExpId: {['foo']: 'exp1'},
             expAliasByExpId: {},
           }),
         ]);
@@ -696,11 +696,11 @@ describe('runs_effects', () => {
             experimentIds: ['foo'],
             runsForAllExperiments: [...createFooAfterRuns()],
             newRuns: {
-              foo: {
+              ['foo']: {
                 runs: createFooAfterRuns(),
               },
             },
-            expNameByExpId: {foo: 'exp1', bar: 'exp2'},
+            expNameByExpId: {['foo']: 'exp1', ['bar']: 'exp2'},
             expAliasByExpId: {},
           }),
           actions.fetchRunsSucceeded({
@@ -710,11 +710,11 @@ describe('runs_effects', () => {
               ...createBarRuns(),
             ],
             newRuns: {
-              bar: {
+              ['bar']: {
                 runs: createBarRuns(),
               },
             },
-            expNameByExpId: {foo: 'exp1', bar: 'exp2'},
+            expNameByExpId: {['foo']: 'exp1', ['bar']: 'exp2'},
             expAliasByExpId: {},
           }),
         ]);

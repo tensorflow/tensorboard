@@ -30,7 +30,7 @@ describe('app_routing_selectors', () => {
           activeRoute: buildRoute({
             routeKind: RouteKind.EXPERIMENT,
             params: {
-              experimentId: '234',
+              ['experimentId']: '234',
             },
           }),
         })
@@ -39,7 +39,7 @@ describe('app_routing_selectors', () => {
       expect(selectors.getActiveRoute(state)).toEqual({
         routeKind: RouteKind.EXPERIMENT,
         params: {
-          experimentId: '234',
+          ['experimentId']: '234',
         },
       });
     });
@@ -94,7 +94,7 @@ describe('app_routing_selectors', () => {
           activeRoute: buildRoute({
             routeKind: RouteKind.EXPERIMENT,
             params: {
-              experimentId: '234',
+              ['experimentId']: '234',
             },
           }),
         })
@@ -125,14 +125,14 @@ describe('app_routing_selectors', () => {
           activeRoute: buildRoute({
             routeKind: RouteKind.EXPERIMENT,
             params: {
-              experimentId: '234',
+              ['experimentId']: '234',
             },
           }),
         })
       );
 
       expect(selectors.getRouteParams(state)).toEqual({
-        experimentId: '234',
+        ['experimentId']: '234',
       });
     });
   });
@@ -150,7 +150,7 @@ describe('app_routing_selectors', () => {
             // exp2 maps to two experiment ids. This is illegal but FE should not
             // break because of it.
             params: {
-              experimentIds: 'exp1:123,exp2:234,exp2:345',
+              ['experimentIds']: 'exp1:123,exp2:234,exp2:345',
             },
           }),
         })
@@ -169,7 +169,7 @@ describe('app_routing_selectors', () => {
           activeRoute: buildRoute({
             routeKind: RouteKind.CARD,
             params: {
-              experimentIds: 'exp1:123,exp2:234,exp2:345',
+              ['experimentIds']: 'exp1:123,exp2:234,exp2:345',
             },
           }),
         })
@@ -188,7 +188,7 @@ describe('app_routing_selectors', () => {
           activeRoute: buildRoute({
             routeKind: RouteKind.CARD,
             params: {
-              experimentIds: '1234',
+              ['experimentIds']: '1234',
             },
           }),
         })
@@ -223,7 +223,7 @@ describe('app_routing_selectors', () => {
           activeRoute: buildRoute({
             routeKind: RouteKind.COMPARE_EXPERIMENT,
             params: {
-              experimentIds: 'exp1:123,exp2:234',
+              ['experimentIds']: 'exp1:123,exp2:234',
             },
           }),
         })
