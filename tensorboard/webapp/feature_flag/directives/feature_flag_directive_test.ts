@@ -30,7 +30,7 @@ import {State as FeatureFlagState} from '../store/feature_flag_types';
 import {FeatureFlagDirective} from './feature_flag_directive';
 
 @Component({
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'test-matching-selector',
   template: `
@@ -46,7 +46,7 @@ export class TestMatchingComponent {
 }
 
 @Component({
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'test-nonmatching-selector',
   template: `

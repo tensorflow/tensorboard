@@ -23,7 +23,7 @@ import {
 import {State as DebuggerState} from '../../store/debugger_types';
 
 @Component({
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'tf-debugger-v2-source-files',
   template: `

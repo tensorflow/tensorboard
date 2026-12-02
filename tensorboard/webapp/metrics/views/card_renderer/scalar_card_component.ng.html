@@ -6,7 +6,7 @@ Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
 You may obtain a copy of the License at
 
-    http://www.apache.org/licenses/LICENSE-2.0
+http://www.apache.org/licenses/LICENSE-2.0
 
 Unless required by applicable law or agreed to in writing, software
 distributed under the License is distributed on an "AS IS" BASIS,
@@ -92,8 +92,8 @@ limitations under the License.
           <mat-icon svgIcon="get_app_24px"></mat-icon>
           <span>Download data</span>
         </button>
+        @if (columnCustomizationEnabled) {
         <button
-          *ngIf="columnCustomizationEnabled"
           mat-menu-item
           (click)="openTableEditMenu()"
           aria-label="Open menu to edit data table columns"
@@ -101,14 +101,14 @@ limitations under the License.
           <mat-icon svgIcon="edit_24px"></mat-icon>
           <span>Edit Table Columns</span>
         </button>
+        }
       </mat-menu>
     </span>
   </div>
   <div #chartContainer class="chart-container">
-    <mat-spinner
-      diameter="18"
-      *ngIf="loadState === DataLoadState.LOADING"
-    ></mat-spinner>
+    @if (loadState === DataLoadState.LOADING) {
+    <mat-spinner diameter="18"></mat-spinner>
+    }
     <line-chart
       [disableUpdate]="!isCardVisible"
       [preferredRendererType]="forceSvg ? RendererType.SVG : RendererType.WEBGL"
@@ -136,7 +136,9 @@ limitations under the License.
           <tr>
             <th class="circle-header"></th>
             <th>Run</th>
-            <th *ngIf="smoothingEnabled">Smoothed</th>
+            @if (smoothingEnabled) {
+            <th>Smoothed</th>
+            }
             <th>Value</th>
             <th>{{ getStepTooltipHeader() }}</th>
             <th>Time</th>
@@ -144,134 +146,134 @@ limitations under the License.
           </tr>
         </thead>
         <tbody>
-          <ng-container
-            *ngFor="
-              let datum of getCursorAwareTooltipData(tooltipData,
-                cursorLocationInDataCoord, cursorLocation);
-              trackBy: trackByTooltipDatum
-            "
-          >
-            <tr class="tooltip-row" [class.closest]="datum.metadata.closest">
-              <td class="tooltip-row-circle">
-                <span [style.backgroundColor]="datum.metadata.color"></span>
-              </td>
-              <td class="name">
-                <ng-container *ngIf="datum.metadata.alias"
-                  ><tb-experiment-alias
-                    [alias]="datum.metadata.alias"
-                  ></tb-experiment-alias
-                  >/</ng-container
-                >{{ datum.metadata.displayName }}
-              </td>
-              <td *ngIf="smoothingEnabled">
-                {{ valueFormatter.formatShort(datum.dataPoint.y) }}
-              </td>
-              <td>{{ valueFormatter.formatShort(datum.dataPoint.value) }}</td>
-              <!-- Print the step with comma for readability. -->
-              <td>{{ getStepTooltipValue(datum.dataPoint) }}</td>
-              <td>{{ datum.dataPoint.wallTime | date: 'short' }}</td>
-              <td>
-                {{
-                relativeXFormatter.formatReadable(datum.dataPoint.relativeTimeInMs)
-                }}
-              </td>
-            </tr>
-          </ng-container>
-          <tr class="legend" *ngIf="additionalItemsCount > 0">
+          @for ( datum of getCursorAwareTooltipData(tooltipData,
+          cursorLocationInDataCoord, cursorLocation); track
+          trackByTooltipDatum($index, datum)) {
+          <tr class="tooltip-row" [class.closest]="datum.metadata.closest">
+            <td class="tooltip-row-circle">
+              <span [style.backgroundColor]="datum.metadata.color"></span>
+            </td>
+            <td class="name">
+              @if (datum.metadata.alias) {
+              <tb-experiment-alias
+                [alias]="datum.metadata.alias"
+              ></tb-experiment-alias>
+              <span>/{{ datum.metadata.displayName }}</span>
+              } @else {
+              <span>{{ datum.metadata.displayName }}</span>
+              }
+            </td>
+            @if (smoothingEnabled) {
+            <td>{{ valueFormatter.formatShort(datum.dataPoint.y) }}</td>
+            }
+            <td>{{ valueFormatter.formatShort(datum.dataPoint.value) }}</td>
+            <!-- Print the step with comma for readability. -->
+            <td>{{ getStepTooltipValue(datum.dataPoint) }}</td>
+            <td>{{ datum.dataPoint.wallTime | date: 'short' }}</td>
+            <td>
+              {{
+              relativeXFormatter.formatReadable(datum.dataPoint.relativeTimeInMs)
+              }}
+            </td>
+          </tr>
+          } @if (additionalItemsCount > 0) {
+          <tr class="legend">
             <td colspan="100">
               {{ additionalItemsCount }} additional {{ additionalItemsCount ===
               1 ? 'item' : 'items' }}
             </td>
           </tr>
+          }
         </tbody>
       </table>
     </ng-template>
   </div>
 </div>
-<ng-container *ngIf="showDataTable()">
-  <div
-    #dataTableContainer
-    [ngClass]="{
+@if (showDataTable()) {
+<div
+  #dataTableContainer
+  [ngClass]="{
       'data-table-container': true,
       'expanded': cardState!.tableExpanded
     }"
+>
+  <scalar-card-data-table
+    [chartMetadataMap]="chartMetadataMap"
+    [dataSeries]="dataSeries"
+    [stepOrLinkedTimeSelection]="stepOrLinkedTimeSelection"
+    [columnHeaders]="columnHeaders"
+    [sortingInfo]="sortingInfo"
+    [columnCustomizationEnabled]="columnCustomizationEnabled"
+    [columnContextMenusEnabled]="columnContextMenusEnabled"
+    [smoothingEnabled]="smoothingEnabled"
+    [columnFilters]="columnFilters"
+    [runToHparamMap]="runToHparamMap"
+    [selectableColumns]="selectableColumns"
+    [numColumnsLoaded]="numColumnsLoaded"
+    [numColumnsToLoad]="numColumnsToLoad"
+    (sortDataBy)="sortDataBy($event)"
+    (editColumnHeaders)="editColumnHeaders.emit($event)"
+    (addColumn)="addColumn.emit($event)"
+    (removeColumn)="removeColumn.emit($event)"
+    (addFilter)="addFilter.emit($event)"
+    (loadAllColumns)="loadAllColumns.emit()"
   >
-    <scalar-card-data-table
-      [chartMetadataMap]="chartMetadataMap"
-      [dataSeries]="dataSeries"
-      [stepOrLinkedTimeSelection]="stepOrLinkedTimeSelection"
-      [columnHeaders]="columnHeaders"
-      [sortingInfo]="sortingInfo"
-      [columnCustomizationEnabled]="columnCustomizationEnabled"
-      [columnContextMenusEnabled]="columnContextMenusEnabled"
-      [smoothingEnabled]="smoothingEnabled"
-      [columnFilters]="columnFilters"
-      [runToHparamMap]="runToHparamMap"
-      [selectableColumns]="selectableColumns"
-      [numColumnsLoaded]="numColumnsLoaded"
-      [numColumnsToLoad]="numColumnsToLoad"
-      (sortDataBy)="sortDataBy($event)"
-      (editColumnHeaders)="editColumnHeaders.emit($event)"
-      (addColumn)="addColumn.emit($event)"
-      (removeColumn)="removeColumn.emit($event)"
-      (addFilter)="addFilter.emit($event)"
-      (loadAllColumns)="loadAllColumns.emit()"
-    >
-    </scalar-card-data-table>
-  </div>
-  <div class="bottom-area">
-    <button
-      *ngIf="canExpandTable()"
-      mat-icon-button
-      i18n-aria-label="Expand Table"
-      class="expand-button"
-      aria-label="Expand Table"
-      [title]="shouldExpandTable() ? 'Expand Table' : 'Collapse Table'"
-      (click)="toggleTableExpanded()"
-    >
-      <mat-icon
-        [svgIcon]="shouldExpandTable() ? 'expand_more_24px' : 'expand_less_24px'"
-      ></mat-icon>
-    </button>
-  </div>
-</ng-container>
+  </scalar-card-data-table>
+</div>
+<div class="bottom-area">
+  @if (canExpandTable()) {
+  <button
+    mat-icon-button
+    i18n-aria-label="Expand Table"
+    class="expand-button"
+    aria-label="Expand Table"
+    [title]="shouldExpandTable() ? 'Expand Table' : 'Collapse Table'"
+    (click)="toggleTableExpanded()"
+  >
+    <mat-icon
+      [svgIcon]="shouldExpandTable() ? 'expand_more_24px' : 'expand_less_24px'"
+    ></mat-icon>
+  </button>
+  }
+</div>
+}
 <ng-template
   #lineChartCustomVis
   let-viewExtent="viewExtent"
   let-domDim="domDimension"
   let-xScale="xScale"
 >
-  <ng-container *ngIf="stepOrLinkedTimeSelection">
-    <div
-      [ngClass]="{
+  @if (stepOrLinkedTimeSelection) {
+  <div
+    [ngClass]="{
         'out-of-selected-time': true,
         start: true,
         range: !!stepOrLinkedTimeSelection.end?.step
       }"
-      [style.right]="
+    [style.right]="
         xScale.forward(
           viewExtent.x,
           [domDim.width, 0],
           stepOrLinkedTimeSelection.start.step
         ) + 'px'
       "
-    ></div>
-    <div
-      *ngIf="stepOrLinkedTimeSelection.end?.step"
-      [ngClass]="{
+  ></div>
+  @if (stepOrLinkedTimeSelection.end?.step) {
+  <div
+    [ngClass]="{
         'out-of-selected-time': true,
         end: true,
         range: true
       }"
-      [style.left]="
+    [style.left]="
         xScale.forward(
           viewExtent.x,
           [0, domDim.width],
           stepOrLinkedTimeSelection.end!.step
         ) + 'px'
       "
-    ></div>
-  </ng-container>
+  ></div>
+  } }
 </ng-template>
 
 <ng-template
@@ -281,16 +283,16 @@ limitations under the License.
   let-xScale="xScale"
   let-interactionState="interactionState"
 >
-  <ng-container *ngIf="showFobController()">
-    <scalar-card-fob-controller
-      [disableInteraction]="interactionState !== 'NONE'"
-      [timeSelection]="stepOrLinkedTimeSelection"
-      [scale]="xScale"
-      [minMaxHorizontalViewExtend]="viewExtent.x"
-      [minMaxStep]="minMaxStep!"
-      [axisSize]="domDim.width"
-      (onTimeSelectionChanged)="onTimeSelectionChanged.emit($event)"
-      (onTimeSelectionToggled)="onFobRemoved()"
-    ></scalar-card-fob-controller>
-  </ng-container>
+  @if (showFobController()) {
+  <scalar-card-fob-controller
+    [disableInteraction]="interactionState !== 'NONE'"
+    [timeSelection]="stepOrLinkedTimeSelection"
+    [scale]="xScale"
+    [minMaxHorizontalViewExtend]="viewExtent.x"
+    [minMaxStep]="minMaxStep!"
+    [axisSize]="domDim.width"
+    (onTimeSelectionChanged)="onTimeSelectionChanged.emit($event)"
+    (onTimeSelectionToggled)="onFobRemoved()"
+  ></scalar-card-fob-controller>
+  }
 </ng-template>

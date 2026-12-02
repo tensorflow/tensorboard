@@ -6,7 +6,7 @@ Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
 You may obtain a copy of the License at
 
-    http://www.apache.org/licenses/LICENSE-2.0
+http://www.apache.org/licenses/LICENSE-2.0
 
 Unless required by applicable law or agreed to in writing, software
 distributed under the License is distributed on an "AS IS" BASIS,
@@ -24,18 +24,22 @@ limitations under the License.
     >
       <span>{{ opName }}</span>
     </button>
-    <div *ngIf="kind !== 'self'" class="slot">
-      <span [ngSwitch]="kind">
-        <span *ngSwitchCase="'input'"> Output </span>
-        <span *ngSwitchCase="'consumer'"> Input </span>
+    @if (kind !== 'self') {
+    <div class="slot">
+      <span>
+        @switch (kind) { @case ('input') {
+        <span> Output </span>
+        } @case ('consumer') {
+        <span> Input </span>
+        } }
       </span>
       slot: {{ slot }}
     </div>
+    }
   </div>
-  <div *ngIf="opData !== undefined; else opInfoMissing" class="op-type">
-    {{ opData.op_type }}
-  </div>
-  <ng-template #opInfoMissing>
-    <span class="op-info-missing"> (Op info unavailable.) </span>
-  </ng-template>
+  @if (opData !== undefined) {
+  <div class="op-type">{{ opData.op_type }}</div>
+  } @else {
+  <span class="op-info-missing"> (Op info unavailable.) </span>
+  }
 </button>

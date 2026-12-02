@@ -35,7 +35,7 @@ import {
 } from './feature_flag_modal_trigger_container';
 
 @Component({
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'testable-feature-flag-dialog-container',
   template: '<div>Test</div>',

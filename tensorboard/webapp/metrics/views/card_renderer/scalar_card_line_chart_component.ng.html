@@ -6,7 +6,7 @@ Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
 You may obtain a copy of the License at
 
-    http://www.apache.org/licenses/LICENSE-2.0
+http://www.apache.org/licenses/LICENSE-2.0
 
 Unless required by applicable law or agreed to in writing, software
 distributed under the License is distributed on an "AS IS" BASIS,
@@ -37,37 +37,37 @@ limitations under the License.
   let-domDim="domDimension"
   let-xScale="xScale"
 >
-  <ng-container *ngIf="stepOrLinkedTimeSelection">
-    <div
-      [ngClass]="{
+  @if (stepOrLinkedTimeSelection) {
+  <div
+    [ngClass]="{
         'out-of-selected-time': true,
         start: true,
         range: !!stepOrLinkedTimeSelection.end?.step
       }"
-      [style.right]="
+    [style.right]="
         xScale.forward(
           viewExtent.x,
           [domDim.width, 0],
           stepOrLinkedTimeSelection.start.step
         ) + 'px'
       "
-    ></div>
-    <div
-      *ngIf="stepOrLinkedTimeSelection.end?.step"
-      [ngClass]="{
+  ></div>
+  @if (stepOrLinkedTimeSelection.end?.step) {
+  <div
+    [ngClass]="{
         'out-of-selected-time': true,
         end: true,
         range: true
       }"
-      [style.left]="
+    [style.left]="
         xScale.forward(
           viewExtent.x,
           [0, domDim.width],
           stepOrLinkedTimeSelection.end!.step
         ) + 'px'
       "
-    ></div>
-  </ng-container>
+  ></div>
+  } }
 </ng-template>
 
 <ng-template
@@ -77,17 +77,17 @@ limitations under the License.
   let-xScale="xScale"
   let-interactionState="interactionState"
 >
-  <ng-container *ngIf="showFobController()">
-    <scalar-card-fob-controller
-      [disableInteraction]="interactionState !== 'NONE'"
-      [timeSelection]="stepOrLinkedTimeSelection"
-      [scale]="xScale"
-      [minMaxHorizontalViewExtend]="viewExtent.x"
-      [minMaxStep]="minMaxStep"
-      [axisSize]="domDim.width"
-      [allowFobRemoval]="allowFobRemoval"
-      (onTimeSelectionChanged)="onTimeSelectionChanged.emit($event)"
-      (onTimeSelectionToggled)="onFobRemoved()"
-    ></scalar-card-fob-controller>
-  </ng-container>
+  @if (showFobController()) {
+  <scalar-card-fob-controller
+    [disableInteraction]="interactionState !== 'NONE'"
+    [timeSelection]="stepOrLinkedTimeSelection"
+    [scale]="xScale"
+    [minMaxHorizontalViewExtend]="viewExtent.x"
+    [minMaxStep]="minMaxStep"
+    [axisSize]="domDim.width"
+    [allowFobRemoval]="allowFobRemoval"
+    (onTimeSelectionChanged)="onTimeSelectionChanged.emit($event)"
+    (onTimeSelectionToggled)="onFobRemoved()"
+  ></scalar-card-fob-controller>
+  }
 </ng-template>

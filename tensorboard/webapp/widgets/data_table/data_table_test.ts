@@ -49,7 +49,7 @@ import {
 const ADD_BUTTON_PREDICATE = By.css('.add-button');
 
 @Component({
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'testable-comp',
   template: `
@@ -66,24 +66,24 @@ const ADD_BUTTON_PREDICATE = By.css('.add-button');
       (removeColumn)="removeColumn.emit($event)"
     >
       <ng-container header>
-        <ng-container *ngFor="let header of headers">
-          <tb-data-table-header-cell
-            [header]="header"
-            [sortingInfo]="sortingInfo"
-          ></tb-data-table-header-cell> </ng-container
-      ></ng-container>
+        @for (header of headers; track header.name) {
+        <tb-data-table-header-cell
+          [header]="header"
+          [sortingInfo]="sortingInfo"
+        ></tb-data-table-header-cell>
+        }</ng-container
+      >
       <ng-container content>
-        <ng-container *ngFor="let dataRow of data">
-          <tb-data-table-content-row>
-            <ng-container *ngFor="let header of headers">
-              <tb-data-table-content-cell
-                *ngIf="header.enabled"
-                [header]="header"
-                [datum]="dataRow[header.name]"
-              ></tb-data-table-content-cell>
-            </ng-container>
-          </tb-data-table-content-row>
-        </ng-container>
+        @for (dataRow of data; track dataRow.id) {
+        <tb-data-table-content-row>
+          @for (header of headers; track header.name) { @if (header.enabled) {
+          <tb-data-table-content-cell
+            [header]="header"
+            [datum]="dataRow[header.name]"
+          ></tb-data-table-content-cell>
+          } }
+        </tb-data-table-content-row>
+        }
       </ng-container>
     </tb-data-table>
   `,

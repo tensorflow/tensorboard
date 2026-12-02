@@ -21,18 +21,19 @@ export type TimeSelectionWithClipped = TimeSelection & {clipped: boolean};
   standalone: false,
   selector: 'vis-linked-time-selection-warning',
   template: `
+    @if (isClipped) {
     <mat-icon
-      *ngIf="isClipped"
       data-value="clipped"
       svgIcon="info_outline_24px"
       title="Linked step is not found in this visualization. We highlighted the closest step for you."
     ></mat-icon>
+    } @if (isClosestStepHighlighted) {
     <mat-icon
-      *ngIf="isClosestStepHighlighted"
       data-value="closestStepHighlighted"
       svgIcon="info_outline_24px"
       title="Data is not found on selected step. We highlighted the closest step for you."
     ></mat-icon>
+    }
   `,
   styleUrls: ['vis_linked_time_selection_warning_component.css'],
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -6,7 +6,7 @@ Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
 You may obtain a copy of the License at
 
-    http://www.apache.org/licenses/LICENSE-2.0
+http://www.apache.org/licenses/LICENSE-2.0
 
 Unless required by applicable law or agreed to in writing, software
 distributed under the License is distributed on an "AS IS" BASIS,
@@ -24,8 +24,8 @@ limitations under the License.
   cdkOverlayOrigin
 >
   <div class="series-view" #seriesView>
+    @if (!lineOnly) {
     <line-chart-grid-view
-      *ngIf="!lineOnly"
       [viewExtent]="viewBox"
       [xScale]="xScale"
       [yScale]="yScale"
@@ -33,15 +33,13 @@ limitations under the License.
       [yGridCount]="Y_GRID_COUNT"
       [domDim]="domDimensions.main"
     ></line-chart-grid-view>
-    <ng-container *ngIf="showChartRendererElement">
-      <svg #chartEl *ngIf="getRendererType() === RendererType.SVG"></svg>
-      <canvas
-        #chartEl
-        *ngIf="getRendererType() === RendererType.WEBGL"
-      ></canvas>
-    </ng-container>
+    } @if (showChartRendererElement) { @if (getRendererType() ===
+    RendererType.SVG) {
+    <svg #chartEl></svg>
+    } @if (getRendererType() === RendererType.WEBGL) {
+    <canvas #chartEl></canvas>
+    } } @if (!lineOnly) {
     <line-chart-interactive-view
-      *ngIf="!lineOnly"
       [seriesData]="seriesData"
       [seriesMetadataMap]="seriesMetadataMap"
       [viewExtent]="viewBox"
@@ -55,7 +53,8 @@ limitations under the License.
       (onViewExtentReset)="viewBoxReset()"
       (onInteractionStateChange)="onInteractionStateChange($event)"
     ></line-chart-interactive-view>
-    <div *ngIf="customVisTemplate" class="custom-vis">
+    } @if (customVisTemplate) {
+    <div class="custom-vis">
       <ng-container
         [ngTemplateOutlet]="customVisTemplate"
         [ngTemplateOutletContext]="{
@@ -66,10 +65,11 @@ limitations under the License.
         }"
       ></ng-container>
     </div>
+    }
   </div>
   <div class="y-axis" #yAxis>
+    @if (!lineOnly) {
     <line-chart-axis
-      *ngIf="!lineOnly"
       axis="y"
       [axisExtent]="viewBox.y"
       [customFormatter]="customYFormatter"
@@ -78,10 +78,11 @@ limitations under the License.
       [scale]="yScale"
       (onViewExtentChange)="onViewBoxChangedFromAxis($event, 'y')"
     ></line-chart-axis>
+    }
   </div>
   <div class="x-axis" #xAxis>
+    @if (!lineOnly) {
     <line-chart-axis
-      *ngIf="!lineOnly"
       axis="x"
       [axisExtent]="viewBox.x"
       [customFormatter]="customXFormatter"
@@ -90,13 +91,12 @@ limitations under the License.
       [scale]="xScale"
       (onViewExtentChange)="onViewBoxChangedFromAxis($event, 'x')"
     ></line-chart-axis>
+    }
   </div>
-  <div class="dot" *ngIf="!lineOnly"><span class="rect"></span></div>
-  <div
-    *ngIf="customChartOverlayTemplate"
-    class="custom-vis custom-chart-overlay-vis"
-    #customChartOverlay
-  >
+  @if (!lineOnly) {
+  <div class="dot"><span class="rect"></span></div>
+  } @if (customChartOverlayTemplate) {
+  <div class="custom-vis custom-chart-overlay-vis" #customChartOverlay>
     <ng-container
       [ngTemplateOutlet]="customChartOverlayTemplate"
       [ngTemplateOutletContext]="{
@@ -108,4 +108,5 @@ limitations under the License.
       }"
     ></ng-container>
   </div>
+  }
 </div>

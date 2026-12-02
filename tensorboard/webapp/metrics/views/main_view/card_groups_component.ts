@@ -21,10 +21,8 @@ import {CardGroup} from '../metrics_view_types';
   standalone: false,
   selector: 'metrics-card-groups-component',
   template: `
-    <div
-      *ngFor="let group of cardGroups; trackBy: trackByGroup"
-      class="card-group"
-    >
+    @for (group of cardGroups; track trackByGroup($index, group)) {
+    <div class="card-group">
       <metrics-card-group-toolbar
         [numberOfCards]="group.items.length"
         [groupName]="group.groupName"
@@ -35,6 +33,7 @@ import {CardGroup} from '../metrics_view_types';
         [groupName]="group.groupName"
       ></metrics-card-grid>
     </div>
+    }
   `,
   styleUrls: [`card_groups_component.css`],
   changeDetection: ChangeDetectionStrategy.OnPush,

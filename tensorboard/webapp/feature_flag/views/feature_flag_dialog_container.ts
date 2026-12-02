@@ -41,7 +41,7 @@ import {
 } from './types';
 
 @Component({
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'feature-flag-dialog',
   template: `<feature-flag-dialog-component

@@ -37,7 +37,7 @@ const isReloadDisabledByPlugin = createSelector(
 );
 
 @Component({
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'app-header-reload',
   template: `

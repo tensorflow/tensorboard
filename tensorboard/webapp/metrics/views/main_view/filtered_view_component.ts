@@ -25,15 +25,16 @@ import {CardIdWithMetadata} from '../metrics_view_types';
         <span class="group-title" aria-role="heading" aria-level="3"
           >Tags matching filter</span
         >
-        <span *ngIf="cardIdsWithMetadata.length > 1" class="group-card-count"
+        @if (cardIdsWithMetadata.length > 1) {
+        <span class="group-card-count"
           >{{ cardIdsWithMetadata.length | number }} cards</span
         >
+        }
       </span>
     </div>
-    <metrics-empty-tag-match
-      *ngIf="isEmptyMatch"
-      class="warn"
-    ></metrics-empty-tag-match>
+    @if (isEmptyMatch) {
+    <metrics-empty-tag-match class="warn"></metrics-empty-tag-match>
+    }
     <metrics-card-grid
       [cardIdsWithMetadata]="cardIdsWithMetadata"
       [cardObserver]="cardObserver"

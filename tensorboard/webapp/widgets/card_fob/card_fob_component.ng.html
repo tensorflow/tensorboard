@@ -6,7 +6,7 @@ Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
 You may obtain a copy of the License at
 
-    http://www.apache.org/licenses/LICENSE-2.0
+http://www.apache.org/licenses/LICENSE-2.0
 
 Unless required by applicable law or agreed to in writing, software
 distributed under the License is distributed on an "AS IS" BASIS,
@@ -29,18 +29,13 @@ limitations under the License.
     (keydown.enter)="stepTyped($event)"
     (keydown.shift.enter)="$event.preventDefault()"
   ></span>
-  <button
-    *ngIf="allowRemoval"
-    aria-label="Deselect fob"
-    (click)="fobRemoved.emit()"
-  >
+  @if (allowRemoval) {
+  <button aria-label="Deselect fob" (click)="fobRemoved.emit()">
     <mat-icon svgIcon="close_24px"></mat-icon>
   </button>
-  <button
-    aria-label="Deselect fob"
-    (click)="fobRemoved.emit()"
-    *ngIf="isProspective"
-  >
+  } @if (isProspective) {
+  <button aria-label="Deselect fob" (click)="fobRemoved.emit()">
     <mat-icon svgIcon="keep_24px"></mat-icon>
   </button>
+  }
 </div>

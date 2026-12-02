@@ -99,12 +99,13 @@ import {
         cursorLocation: cursorLocationForTesting
       }"
     ></ng-container>
+    @if (customChartOverlayTemplate) {
     <ng-container
-      *ngIf="customChartOverlayTemplate"
       [ngTemplateOutlet]="customChartOverlayTemplate"
       [ngTemplateOutletContext]="axisTemplateContext"
     >
     </ng-container>
+    }
   `,
 })
 class TestableLineChart {
@@ -191,7 +192,9 @@ class TestableLineChart {
           <tr>
             <th class="circle-header"></th>
             <th>Run</th>
-            <th *ngIf="smoothingEnabled">Smoothed</th>
+            @if (smoothingEnabled) {
+            <th>Smoothed</th>
+            }
             <th>Value</th>
             <th>Step</th>
             <th>Time</th>
@@ -199,43 +202,41 @@ class TestableLineChart {
           </tr>
         </thead>
         <tbody>
-          <ng-container
-            *ngFor="
-              let datum of getCursorAwareTooltipData(
-                tooltipDataForTesting,
-                cursorLocationInDataCoordForTesting,
-                cursorLocationForTesting
-              )
-            "
-          >
-            <tr class="tooltip-row" [class.closest]="datum.metadata.closest">
-              <td class="tooltip-row-circle">
-                <span [style.backgroundColor]="datum.metadata.color"></span>
-              </td>
-              <td class="name">
-                <ng-container *ngIf="datum.metadata.alias"
-                  ><tb-experiment-alias
-                    [alias]="datum.metadata.alias"
-                  ></tb-experiment-alias
-                  >/</ng-container
-                >{{ datum.metadata.displayName }}
-              </td>
-              <td *ngIf="smoothingEnabled">
-                {{ valueFormatter.formatShort(datum.dataPoint.y) }}
-              </td>
-              <td>{{ valueFormatter.formatShort(datum.dataPoint.value) }}</td>
-              <!-- Print the step with comma for readability. -->
-              <td>{{ stepFormatter.formatShort(datum.dataPoint.step) }}</td>
-              <td>{{ datum.dataPoint.wallTime | date: 'short' }}</td>
-              <td>
-                {{
-                  relativeXFormatter.formatReadable(
-                    datum.dataPoint.relativeTimeInMs
-                  )
-                }}
-              </td>
-            </tr>
-          </ng-container>
+          @for ( datum of getCursorAwareTooltipData( tooltipDataForTesting,
+          cursorLocationInDataCoordForTesting, cursorLocationForTesting ) ;
+          track datum.id) {
+          <tr class="tooltip-row" [class.closest]="datum.metadata.closest">
+            <td class="tooltip-row-circle">
+              <span [style.backgroundColor]="datum.metadata.color"></span>
+            </td>
+            <td class="name">
+              @if (datum.metadata.alias) {
+              <tb-experiment-alias
+                [alias]="datum.metadata.alias"
+              ></tb-experiment-alias>
+              <span>/{{ datum.metadata.displayName }}</span>
+              } @else {
+              <span>{{ datum.metadata.displayName }}</span>
+              }
+            </td>
+            @if (smoothingEnabled) {
+            <td>
+              {{ valueFormatter.formatShort(datum.dataPoint.y) }}
+            </td>
+            }
+            <td>{{ valueFormatter.formatShort(datum.dataPoint.value) }}</td>
+            <!-- Print the step with comma for readability. -->
+            <td>{{ stepFormatter.formatShort(datum.dataPoint.step) }}</td>
+            <td>{{ datum.dataPoint.wallTime | date: 'short' }}</td>
+            <td>
+              {{
+                relativeXFormatter.formatReadable(
+                  datum.dataPoint.relativeTimeInMs
+                )
+              }}
+            </td>
+          </tr>
+          }
         </tbody>
       </table>
     </ng-template>

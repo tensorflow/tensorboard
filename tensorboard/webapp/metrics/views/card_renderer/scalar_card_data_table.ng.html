@@ -6,7 +6,7 @@ Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
 You may obtain a copy of the License at
 
-    http://www.apache.org/licenses/LICENSE-2.0
+http://www.apache.org/licenses/LICENSE-2.0
 
 Unless required by applicable law or agreed to in writing, software
 distributed under the License is distributed on an "AS IS" BASIS,
@@ -31,33 +31,35 @@ limitations under the License.
   (loadAllColumns)="loadAllColumns.emit()"
 >
   <ng-container header>
-    <ng-container *ngFor="let header of extendHeaders(columnHeaders)">
-      <tb-data-table-header-cell
-        *ngIf="header.enabled && (header.type !== ColumnHeaderType.SMOOTHED || smoothingEnabled)"
-        [header]="header"
-        [sortingInfo]="sortingInfo"
-        [disableContextMenu]="!columnContextMenusEnabled"
-      ></tb-data-table-header-cell> </ng-container
-  ></ng-container>
+    @for (header of extendHeaders(columnHeaders); track header.name) { @if
+    (header.enabled && (header.type !== ColumnHeaderType.SMOOTHED ||
+    smoothingEnabled)) {
+    <tb-data-table-header-cell
+      [header]="header"
+      [sortingInfo]="sortingInfo"
+      [disableContextMenu]="!columnContextMenusEnabled"
+    ></tb-data-table-header-cell>
+    } }</ng-container
+  >
 
   <ng-container content>
-    <ng-container *ngFor="let dataRow of getTimeSelectionTableData()">
-      <tb-data-table-content-row>
-        <ng-container *ngFor="let header of extendHeaders(columnHeaders)">
-          <tb-data-table-content-cell
-            *ngIf="header.enabled && (header.type !== ColumnHeaderType.SMOOTHED || smoothingEnabled)"
-            [header]="header"
-            [datum]="$any(dataRow[header.name])"
-          >
-            <div
-              *ngIf="header.type === ColumnHeaderType.COLOR"
-              class="row-circle"
-            >
-              <span [style.backgroundColor]="dataRow['color']"></span>
-            </div>
-          </tb-data-table-content-cell>
-        </ng-container>
-      </tb-data-table-content-row>
-    </ng-container>
+    @for (dataRow of getTimeSelectionTableData(); track dataRow.id) {
+    <tb-data-table-content-row>
+      @for (header of extendHeaders(columnHeaders); track header.name) { @if
+      (header.enabled && (header.type !== ColumnHeaderType.SMOOTHED ||
+      smoothingEnabled)) {
+      <tb-data-table-content-cell
+        [header]="header"
+        [datum]="$any(dataRow[header.name])"
+      >
+        @if (header.type === ColumnHeaderType.COLOR) {
+        <div class="row-circle">
+          <span [style.backgroundColor]="dataRow['color']"></span>
+        </div>
+        }
+      </tb-data-table-content-cell>
+      } }
+    </tb-data-table-content-row>
+    }
   </ng-container>
 </tb-data-table>
