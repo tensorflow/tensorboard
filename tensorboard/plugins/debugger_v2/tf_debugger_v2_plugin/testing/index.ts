@@ -354,7 +354,7 @@ export function createState(
 // that use it.
 
 @Component({
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'tf-debugger-v2',
   template: ``,

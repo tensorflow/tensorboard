@@ -6,7 +6,7 @@ Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
 You may obtain a copy of the License at
 
-    http://www.apache.org/licenses/LICENSE-2.0
+http://www.apache.org/licenses/LICENSE-2.0
 
 Unless required by applicable law or agreed to in writing, software
 distributed under the License is distributed on an "AS IS" BASIS,
@@ -21,26 +21,26 @@ limitations under the License.
     (input)="onRegexFilterValueChange.emit($any($event.target).value)"
     [matAutocomplete]="filterMatches"
   ></tb-filter-input>
+  @if (!isRegexFilterValid) {
   <mat-icon
     svgIcon="error_24px"
-    *ngIf="!isRegexFilterValid"
     class="error-icon"
     title="Invalid regex filter. The result may be stale."
   ></mat-icon>
+  }
 </div>
 <mat-autocomplete
   #filterMatches="matAutocomplete"
   (optionSelected)="onCompletionAccepted($event.option.value)"
   class="tag-options"
 >
-  <mat-option
-    *ngFor="let completion of completions.slice(0, 25)"
-    [value]="completion"
-    class="option"
-    [attr.title]="completion"
+  @for (completion of completions.slice(0, 25); track completion) {
+  <mat-option [value]="completion" class="option" [attr.title]="completion"
     >{{ completion }}</mat-option
   >
-  <div *ngIf="completions.length > 25" class="and-more">
+  } @if (completions.length > 25) {
+  <div class="and-more">
     <em>and {{completions.length - 25 | number}} more tags matched</em>
   </div>
+  }
 </mat-autocomplete>

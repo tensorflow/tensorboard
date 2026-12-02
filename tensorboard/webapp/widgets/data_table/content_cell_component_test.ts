@@ -27,7 +27,7 @@ import {DataTableModule} from './data_table_module';
 import {ColumnHeader, ColumnHeaderType} from './types';
 
 @Component({
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'testable-comp',
   template: `

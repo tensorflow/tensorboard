@@ -6,7 +6,7 @@ Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
 You may obtain a copy of the License at
 
-    http://www.apache.org/licenses/LICENSE-2.0
+http://www.apache.org/licenses/LICENSE-2.0
 
 Unless required by applicable law or agreed to in writing, software
 distributed under the License is distributed on an "AS IS" BASIS,
@@ -20,7 +20,8 @@ limitations under the License.
     <span> Python Execution #{{ focusedExecutionIndex }} </span>
   </div>
 
-  <div *ngIf="focusedExecutionData !== null; else loading_section">
+  @if (focusedExecutionData !== null) {
+  <div>
     <div>
       <div class="execution-data-field">
         <span class="execution-data-key">
@@ -31,7 +32,6 @@ limitations under the License.
           {{ focusedExecutionData.op_type }}
         </span>
       </div>
-
       <div class="execution-data-field">
         <span class="execution-data-key"> # of input tensors: </span>
         <span class="execution-data-value input-tensors">
@@ -39,7 +39,6 @@ limitations under the License.
           focusedExecutionData.input_tensor_ids.length }}
         </span>
       </div>
-
       <div class="execution-data-field">
         <span class="execution-data-key"> # of output tensors: </span>
         <span class="execution-data-value output-tensors">
@@ -51,12 +50,11 @@ limitations under the License.
           (debug mode: {{ TensorDebugMode[tensorDebugMode] }})
         </span>
       </div>
-
-      <div *ngIf="hasDebugTensorValues" class="output-slots">
-        <div
-          *ngFor="let singleDebugTensorValues of debugTensorValues; index as i;"
-          class="output-slot-container"
-        >
+      @if (hasDebugTensorValues) {
+      <div class="output-slots">
+        @for (singleDebugTensorValues of debugTensorValues; track
+        singleDebugTensorValues; let i = $index) {
+        <div class="output-slot-container">
           <!-- TensorFlow's `tf.Tensor` has 0-based slots in their names. -->
           <!-- We need to be consistent with that. -->
           <div class="output-slot-number">Output slot {{ i }}:</div>
@@ -70,11 +68,12 @@ limitations under the License.
             </debug-tensor-value>
           </div>
         </div>
+        }
       </div>
+      }
     </div>
   </div>
-
-  <ng-template #loading_section>
-    <!-- TODO(cais): Display loading spinner. -->
-  </ng-template>
+  } @else {
+  <!-- TODO(cais): Display loading spinner. -->
+  }
 </div>

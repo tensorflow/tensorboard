@@ -35,15 +35,12 @@ import {
   standalone: false,
   selector: 'tb-dashboard-layout',
   template: `
-    <button
-      *ngIf="width() === 0"
-      class="expand-collapsed-sidebar"
-      (click)="expandSidebar()"
-    >
+    @if (width() === 0) {
+    <button class="expand-collapsed-sidebar" (click)="expandSidebar()">
       <mat-icon svgIcon="expand_more_24px"></mat-icon>
     </button>
+    } @if (width() > 0) {
     <nav
-      *ngIf="width() > 0"
       class="sidebar"
       [style.width.%]="width()"
       [style.minWidth.px]="MINIMUM_SIDEBAR_WIDTH_IN_PX"
@@ -52,12 +49,12 @@ import {
       <ng-content select="[sidebar]"></ng-content>
       <div
         class="full-screen-toggle"
-        [ngClass]="{'full-screen': runsTableFullScreen()}"
+        [class.full-screen]="runsTableFullScreen()"
       >
         <button
           mat-button
           class="full-screen-btn"
-          [ngClass]="runsTableFullScreen() ? 'collapse' : 'expand'"
+          [class]="runsTableFullScreen() ? 'collapse' : 'expand'"
           (click)="toggleFullScreen()"
         >
           <mat-icon
@@ -69,11 +66,8 @@ import {
         </button>
       </div>
     </nav>
-    <div
-      *ngIf="width() > 0"
-      class="resizer"
-      (mousedown)="resizeGrabbed()"
-    ></div>
+    <div class="resizer" (mousedown)="resizeGrabbed()"></div>
+    }
     <ng-content select="[main]"></ng-content>
   `,
   styleUrls: ['layout_container.css'],

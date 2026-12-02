@@ -18,11 +18,11 @@ import {ExperimentAlias} from '../../../experiments/types';
 @Component({
   standalone: false,
   selector: 'card-run-name-component',
-  template: `<tb-experiment-alias
-      *ngIf="experimentAlias != null"
-      [alias]="experimentAlias"
-    ></tb-experiment-alias>
-    <span *ngIf="experimentAlias != null">/</span>
+  template: `@if (experimentAlias != null) {
+    <tb-experiment-alias [alias]="experimentAlias"></tb-experiment-alias>
+    } @if (experimentAlias != null) {
+    <span>/</span>
+    }
     <span>{{ name }}</span>`,
   styleUrls: ['run_name_component.css'],
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -23,7 +23,7 @@ import {
 import {GraphOpInfo} from '../../store/debugger_types';
 
 @Component({
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'graph-op',
   templateUrl: 'graph_op_component.ng.html',

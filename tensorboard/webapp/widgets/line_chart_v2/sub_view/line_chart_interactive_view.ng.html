@@ -6,7 +6,7 @@ Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
 You may obtain a copy of the License at
 
-    http://www.apache.org/licenses/LICENSE-2.0
+http://www.apache.org/licenses/LICENSE-2.0
 
 Unless required by applicable law or agreed to in writing, software
 distributed under the License is distributed on an "AS IS" BASIS,
@@ -21,27 +21,30 @@ limitations under the License.
   [class.draggable]="state.getValue() === InteractionState.NONE || state.getValue() === InteractionState.DRAG_ZOOMING"
   [class.panning]="state.getValue() === InteractionState.PANNING"
 >
-  <ng-container *ngIf="state.getValue() === InteractionState.NONE">
-    <ng-container
-      *ngFor="let datum of cursoredData; trackBy: trackBySeriesName"
-    >
+  @if (state.getValue() === InteractionState.NONE) {
+  <ng-container>
+    @for (datum of cursoredData; track trackBySeriesName($index, datum)) {
+    <ng-container>
+      @if (shouldRenderTooltipPoint(datum.dataPoint)) {
       <circle
-        *ngIf="shouldRenderTooltipPoint(datum.dataPoint)"
         [attr.cx]="getDomX(datum.dataPoint.x)"
         [attr.cy]="getDomY(datum.dataPoint.y)"
         [attr.fill]="datum.metadata.color"
         r="4"
       ></circle>
+      }
     </ng-container>
+    }
   </ng-container>
+  } @if (state.getValue() === InteractionState.DRAG_ZOOMING) {
   <rect
-    *ngIf="state.getValue() === InteractionState.DRAG_ZOOMING"
     class="zoom-box"
     [attr.x]="zoomBoxInUiCoordinate.x"
     [attr.width]="zoomBoxInUiCoordinate.width"
     [attr.y]="zoomBoxInUiCoordinate.y"
     [attr.height]="zoomBoxInUiCoordinate.height"
   ></rect>
+  }
 </svg>
 <div class="zoom-instruction">
   <span class="instruction-content">Alt + Scroll to Zoom</span>
@@ -51,8 +54,8 @@ limitations under the License.
   cdkOverlayOrigin
   #tooltipOrigin="cdkOverlayOrigin"
 ></div>
+@if (!disableTooltip) {
 <ng-template
-  *ngIf="!disableTooltip"
   cdkConnectedOverlay
   [cdkConnectedOverlayOrigin]="tooltipOriginEl"
   [cdkConnectedOverlayOpen]="tooltipDisplayAttached && state.getValue() === InteractionState.NONE"
@@ -74,6 +77,7 @@ limitations under the License.
     ></ng-container>
   </div>
 </ng-template>
+}
 
 <ng-template #defaultTooltip let-tooltipData="data">
   <table>
@@ -86,18 +90,16 @@ limitations under the License.
       </tr>
     </thead>
     <tbody>
-      <ng-container
-        *ngFor="let datum of tooltipData; trackBy: trackBySeriesName"
-      >
-        <tr class="tooltip-row">
-          <td class="tooltip-row-circle">
-            <span [style.backgroundColor]="datum.metadata.color"></span>
-          </td>
-          <td class="name">{{ datum.metadata.displayName }}</td>
-          <td>{{ datum.dataPoint.y }}</td>
-          <td>{{ datum.dataPoint.x }}</td>
-        </tr>
-      </ng-container>
+      @for (datum of tooltipData; track trackBySeriesName($index, datum)) {
+      <tr class="tooltip-row">
+        <td class="tooltip-row-circle">
+          <span [style.backgroundColor]="datum.metadata.color"></span>
+        </td>
+        <td class="name">{{ datum.metadata.displayName }}</td>
+        <td>{{ datum.dataPoint.y }}</td>
+        <td>{{ datum.dataPoint.x }}</td>
+      </tr>
+      }
     </tbody>
   </table>
 </ng-template>

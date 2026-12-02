@@ -30,7 +30,7 @@ import {CardId} from '../../types';
 import {CardLazyLoader, CardObserver} from '../card_renderer/card_lazy_loader';
 
 @Component({
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'card-view',
   template: `{{ cardId }}`,
@@ -45,17 +45,16 @@ interface TestableCardConfig {
 }
 
 @Component({
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'testable-cards',
   template: `
-    <ng-container *ngFor="let config of configs">
-      <card-view
-        *ngIf="config.visible"
-        [cardId]="config.cardId"
-        [cardLazyLoader]="config.cardId"
-      ></card-view>
-    </ng-container>
+    @for (config of configs; track config) { @if (config.visible) {
+    <card-view
+      [cardId]="config.cardId"
+      [cardLazyLoader]="config.cardId"
+    ></card-view>
+    } }
   `,
 })
 class TestableCards {

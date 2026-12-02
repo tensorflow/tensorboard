@@ -6,7 +6,7 @@ Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
 You may obtain a copy of the License at
 
-    http://www.apache.org/licenses/LICENSE-2.0
+http://www.apache.org/licenses/LICENSE-2.0
 
 Unless required by applicable law or agreed to in writing, software
 distributed under the License is distributed on an "AS IS" BASIS,
@@ -42,68 +42,72 @@ limitations under the License.
     (loadAllColumns)="loadAllColumns.emit()"
   >
     <ng-container header>
-      <ng-container *ngFor="let header of extendHeaders(headers)">
-        <tb-data-table-header-cell
-          [header]="header"
-          [sortingInfo]="sortingInfo"
-          [ngClass]="['table-column-' + header.name]"
-        >
-          <ng-container [ngSwitch]="header.name">
-            <div *ngSwitchCase="'selected'">
-              <mat-checkbox
-                [checked]="allRowsSelected()"
-                [indeterminate]="!allRowsSelected() && someRowsSelected()"
-                (click)="handleSelectAll($event)"
-              ></mat-checkbox>
-            </div>
-            <span class="group-menu-container" *ngSwitchCase="'color'">
-              <runs-group-menu-button
-                [experimentIds]="experimentIds"
-              ></runs-group-menu-button>
-            </span>
-          </ng-container>
-        </tb-data-table-header-cell> </ng-container
-    ></ng-container>
+      @for (header of extendHeaders(headers); track header.name) {
+      <tb-data-table-header-cell
+        [header]="header"
+        [sortingInfo]="sortingInfo"
+        [ngClass]="['table-column-' + header.name]"
+      >
+        @switch (header.name) { @case ('selected') {
+        <div>
+          <mat-checkbox
+            [checked]="allRowsSelected()"
+            [indeterminate]="!allRowsSelected() && someRowsSelected()"
+            (click)="handleSelectAll($event)"
+          ></mat-checkbox>
+        </div>
+        } @case ('color') {
+        <span class="group-menu-container">
+          <runs-group-menu-button
+            [experimentIds]="experimentIds"
+          ></runs-group-menu-button>
+        </span>
+        } }
+      </tb-data-table-header-cell>
+      }</ng-container
+    >
 
     <ng-container content>
-      <ng-container *ngFor="let dataRow of data; trackBy: trackByRuns">
-        <tb-data-table-content-row [attr.data-id]="dataRow.id">
-          <ng-container *ngFor="let header of extendHeaders(headers)">
-            <tb-data-table-content-cell
-              [header]="header"
-              [datum]="$any(dataRow[header.name])"
-              [ngClass]="['table-column-' + header.name]"
-            >
-              <ng-container [ngSwitch]="header.name">
-                <span *ngSwitchCase="'color'" class="color-container">
-                  <button
-                    class="run-color-swatch"
-                    [style.background]="dataRow['color']"
-                    [colorPicker]="$any(dataRow['color'])"
-                    [cpDialogDisplay]="'popup'"
-                    [cpPositionOffset]="'-20'"
-                    [cpUseRootViewContainer]="true"
-                    [cpOutputFormat]="'hex'"
-                    (colorPickerChange)="onRunColorChange.emit({runId: dataRow.id, newColor: $event})"
-                  ></button>
-                </span>
-                <div *ngSwitchCase="'selected'">
-                  <mat-checkbox
-                    [checked]="dataRow['selected']"
-                    (click)="selectionClick($event, dataRow['id'])"
-                  ></mat-checkbox>
-                </div>
-                <span *ngSwitchCase="'experimentAlias'">
-                  <tb-experiment-alias
-                    [alias]="$any(dataRow['experimentAlias'])"
-                    [title]="$any(dataRow['experimentName'])"
-                  ></tb-experiment-alias>
-                </span>
-              </ng-container>
-            </tb-data-table-content-cell>
-          </ng-container>
-        </tb-data-table-content-row>
-      </ng-container>
+      @for (dataRow of data; track trackByRuns($index, dataRow)) {
+      <tb-data-table-content-row [attr.data-id]="dataRow.id">
+        @for (header of extendHeaders(headers); track header.name) {
+        <tb-data-table-content-cell
+          [header]="header"
+          [datum]="$any(dataRow[header.name])"
+          [ngClass]="['table-column-' + header.name]"
+        >
+          @switch (header.name) { @case ('color') {
+          <span class="color-container">
+            <button
+              class="run-color-swatch"
+              [style.background]="dataRow['color']"
+              [colorPicker]="$any(dataRow['color'])"
+              [cpDialogDisplay]="'popup'"
+              [cpPositionOffset]="'-20'"
+              [cpUseRootViewContainer]="true"
+              [cpOutputFormat]="'hex'"
+              (colorPickerChange)="onRunColorChange.emit({runId: dataRow.id, newColor: $event})"
+            ></button>
+          </span>
+          } @case ('selected') {
+          <div>
+            <mat-checkbox
+              [checked]="dataRow['selected']"
+              (click)="selectionClick($event, dataRow['id'])"
+            ></mat-checkbox>
+          </div>
+          } @case ('experimentAlias') {
+          <span>
+            <tb-experiment-alias
+              [alias]="$any(dataRow['experimentAlias'])"
+              [title]="$any(dataRow['experimentName'])"
+            ></tb-experiment-alias>
+          </span>
+          } }
+        </tb-data-table-content-cell>
+        }
+      </tb-data-table-content-row>
+      }
     </ng-container>
   </tb-data-table>
 </div>

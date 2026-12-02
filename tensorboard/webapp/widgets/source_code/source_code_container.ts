@@ -30,7 +30,7 @@ import {MonacoShim} from './load_monaco_shim';
  * time.
  */
 @Component({
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'source-code',
   template: `
