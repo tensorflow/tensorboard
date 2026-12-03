@@ -46,10 +46,7 @@ import {CardIdWithMetadata} from '../metrics_view_types';
           </span>
         </span>
       </div>
-      <div
-        class="right-items"
-        *ngIf="cardIdsWithMetadata.length > 0 && globalPinsEnabled"
-      >
+      <div class="right-items" *ngIf="showClearAllPins">
         <button
           mat-stroked-button
           aria-label="Clear all pinned cards"
@@ -75,6 +72,6 @@ export class PinnedViewComponent {
   @Input() cardObserver!: CardObserver;
   @Input() cardIdsWithMetadata!: CardIdWithMetadata[];
   @Input() lastPinnedCardTime: number | null = null;
-  @Input() globalPinsEnabled: boolean = false;
+  @Input() showClearAllPins: boolean = false;
   @Output() onClearAllPinsClicked = new EventEmitter<void>();
 }
