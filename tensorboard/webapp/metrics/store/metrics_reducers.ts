@@ -1587,6 +1587,7 @@ const reducer = createReducer(
 
     return {
       ...state,
+      unresolvedImportedPinnedCards: [],
       cardMetadataMap: nextCardMetadataMap,
       cardStateMap: nextCardStateMap,
       cardStepIndex: nextCardStepIndex,
