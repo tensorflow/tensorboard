@@ -396,9 +396,7 @@ class IoWrapperTest(tf.test.TestCase):
                 ]
             )
 
-        self.stubs.Set(
-            io_wrapper, "ListRecursivelyViaGlobbing", legacy_listing
-        )
+        self.stubs.Set(io_wrapper, "ListRecursivelyViaGlobbing", legacy_listing)
 
         self.assertCountEqual(
             [
