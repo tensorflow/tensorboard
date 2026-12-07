@@ -113,9 +113,7 @@ class LocalDataIngester(ingester.DataIngester):
                         duration,
                     )
                 except Exception:
-                    logger.error(
-                        "TensorBoard reload failed", exc_info=True
-                    )
+                    logger.error("TensorBoard reload failed", exc_info=True)
                 if self._reload_interval == 0:
                     # Only load the multiplexer once. Do not continuously reload.
                     break
