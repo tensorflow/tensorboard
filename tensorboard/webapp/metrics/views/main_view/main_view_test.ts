@@ -1621,6 +1621,9 @@ describe('metrics main view', () => {
       it('does not show the button if getEnableGlobalPins is false', () => {
         store.overrideSelector(selectors.getEnableGlobalPins, false);
         store.overrideSelector(selectors.getPinnedCardsWithMetadata, []);
+        store.overrideSelector(selectors.getUnresolvedImportedPinnedCards, [
+          {plugin: PluginType.SCALARS, tag: 'missing'},
+        ]);
         const fixture = TestBed.createComponent(MainViewContainer);
         fixture.detectChanges();
 
@@ -1645,6 +1648,20 @@ describe('metrics main view', () => {
         store.overrideSelector(selectors.getPinnedCardsWithMetadata, [
           {cardId: 'card1', ...createCardMetadata(PluginType.SCALARS)},
           {cardId: 'card2', ...createCardMetadata(PluginType.IMAGES)},
+        ]);
+        const fixture = TestBed.createComponent(MainViewContainer);
+        fixture.detectChanges();
+
+        const clearAllButton = fixture.debugElement.query(
+          By.css('[aria-label="Clear all pinned cards"]')
+        );
+        expect(clearAllButton).toBeTruthy();
+      });
+
+      it('shows the button when the only pinned card has no matching data', () => {
+        store.overrideSelector(selectors.getPinnedCardsWithMetadata, []);
+        store.overrideSelector(selectors.getUnresolvedImportedPinnedCards, [
+          {plugin: PluginType.SCALARS, tag: 'missing'},
         ]);
         const fixture = TestBed.createComponent(MainViewContainer);
         fixture.detectChanges();
