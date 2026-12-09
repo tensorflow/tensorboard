@@ -21,13 +21,13 @@ import {ChangeDetectionStrategy, Component, Input} from '@angular/core';
  * ellipsis.
  */
 @Component({
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'tb-truncated-path',
   template: `
-    <span *ngIf="firstTextPart().length > 0" class="first-text-part">{{
-      firstTextPart()
-    }}</span>
+    @if (firstTextPart().length > 0) {
+    <span class="first-text-part">{{ firstTextPart() }}</span>
+    }
     <span class="second-text-part">{{ secondTextPart() }}</span>
   `,
   styleUrls: [`truncated_path_component.css`],

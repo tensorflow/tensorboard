@@ -33,23 +33,23 @@ import {CardIdWithMetadata} from '../metrics_view_types';
           <span class="group-title" aria-role="heading" aria-level="3"
             >Pinned</span
           >
-          <span *ngIf="cardIdsWithMetadata.length > 1" class="group-card-count"
+          @if (cardIdsWithMetadata.length > 1) {
+          <span class="group-card-count"
             >{{ cardIdsWithMetadata.length }} cards</span
           >
-          <span *ngIf="lastPinnedCardTime">
-            <span
-              *ngFor="let id of [lastPinnedCardTime]"
-              [attr.data-id]="id"
-              class="new-card-pinned"
+          } @if (lastPinnedCardTime) {
+          <span>
+            @for (id of [lastPinnedCardTime]; track id) {
+            <span [attr.data-id]="id" class="new-card-pinned"
               >New card pinned</span
             >
+            }
           </span>
+          }
         </span>
       </div>
-      <div
-        class="right-items"
-        *ngIf="cardIdsWithMetadata.length > 0 && globalPinsEnabled"
-      >
+      @if (cardIdsWithMetadata.length > 0 && globalPinsEnabled) {
+      <div class="right-items">
         <button
           mat-stroked-button
           aria-label="Clear all pinned cards"
@@ -58,15 +58,16 @@ import {CardIdWithMetadata} from '../metrics_view_types';
           Clear all pins
         </button>
       </div>
+      }
     </div>
+    @if (cardIdsWithMetadata.length) {
     <metrics-card-grid
-      *ngIf="cardIdsWithMetadata.length; else emptyPinnedView"
       [cardIdsWithMetadata]="cardIdsWithMetadata"
       [cardObserver]="cardObserver"
     ></metrics-card-grid>
-    <ng-template #emptyPinnedView>
-      <div class="empty-message">Pin cards for a quick view and comparison</div>
-    </ng-template>
+    } @else {
+    <div class="empty-message">Pin cards for a quick view and comparison</div>
+    }
   `,
   styleUrls: ['pinned_view_component.css'],
   changeDetection: ChangeDetectionStrategy.OnPush,

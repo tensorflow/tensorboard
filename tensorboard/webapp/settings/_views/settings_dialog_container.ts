@@ -27,7 +27,7 @@ import {
 import {State} from '../_redux/settings_types';
 
 @Component({
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'settings-dialog',
   template: `

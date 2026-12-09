@@ -15,26 +15,19 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -->
 <div class="message">
-  <ng-container *ngFor="let piece of splitByURL(alert.localizedMessage)">
-    <ng-container *ngIf="!piece.isURL; else linkPiece">
-      {{ piece.text }}
-    </ng-container>
-    <ng-template #linkPiece>
-      <a href="{{ piece.text }}" rel="noreferrer noopener" target="_blank"
-        >{{ piece.text }}</a
-      >
-    </ng-template>
-  </ng-container>
+  @for (piece of splitByURL(alert.localizedMessage); track $index) { @if
+  (!piece.isURL) { {{ piece.text }} } @else {
+  <a href="{{ piece.text }}" rel="noreferrer noopener" target="_blank"
+    >{{ piece.text }}</a
+  >
+  } }
 </div>
 <div class="controls">
-  <button
-    mat-button
-    class="followup-button"
-    *ngIf="alert.followupAction"
-    (click)="onActionButtonClicked()"
-  >
-    {{ alert.followupAction!.localizedLabel }}
+  @if (alert.followupAction; as followupAction) {
+  <button mat-button class="followup-button" (click)="onActionButtonClicked()">
+    {{ followupAction.localizedLabel }}
   </button>
+  }
   <button
     mat-button
     class="dismiss-button"

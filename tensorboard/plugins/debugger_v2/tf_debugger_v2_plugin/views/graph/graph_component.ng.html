@@ -6,7 +6,7 @@ Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
 You may obtain a copy of the License at
 
-    http://www.apache.org/licenses/LICENSE-2.0
+http://www.apache.org/licenses/LICENSE-2.0
 
 Unless required by applicable law or agreed to in writing, software
 distributed under the License is distributed on an "AS IS" BASIS,
@@ -19,16 +19,14 @@ limitations under the License.
   <div>Graph Structure</div>
 
   <div class="graph-structure-container">
-    <div *ngIf="opInfo !== undefined && opInfo !== null; else noOpFocused">
-      <div
-        *ngIf="(inputOps ?? []).length > 0; else noInputs"
-        class="inputs-container"
-      >
+    @if (opInfo !== undefined && opInfo !== null) {
+    <div>
+      @if ((inputOps ?? []).length > 0) {
+      <div class="inputs-container">
         <div>
-          <div
-            *ngFor="let inputOpInfo of inputOps ?? []; let slot = index"
-            class="input-op-section"
-          >
+          @for (inputOpInfo of inputOps ?? []; track inputOpInfo; let slot =
+          $index) {
+          <div class="input-op-section">
             <div class="input-slot-header">Input slot {{slot}}:</div>
             <graph-op
               [kind]="'input'"
@@ -39,16 +37,15 @@ limitations under the License.
             >
             </graph-op>
           </div>
+          }
         </div>
       </div>
-
-      <ng-template #noInputs>
-        <div class="inputs-container no-inputs-indicator">
-          (This op has no input tensor.)
-        </div>
-        <!-- TODO(cais): Add a ? icon to explain control inputs are not included. -->
-      </ng-template>
-
+      } @else {
+      <div class="inputs-container no-inputs-indicator">
+        (This op has no input tensor.)
+      </div>
+      <!-- TODO(cais): Add a ? icon to explain control inputs are not included. -->
+      }
       <div class="self-op-container">
         <div class="self-op-header">Op:</div>
         <graph-op
@@ -59,16 +56,12 @@ limitations under the License.
         >
         </graph-op>
       </div>
-
-      <div
-        *ngIf="totalNumConsumers > 0; else noConsumers"
-        class="consumers-container"
-      >
+      @if (totalNumConsumers > 0) {
+      <div class="consumers-container">
         <div>
-          <div
-            *ngFor="let slotConsumers of consumerOps ?? []; let slot = index"
-            class="slot-consumers-container"
-          >
+          @for (slotConsumers of consumerOps ?? []; track slotConsumers; let
+          slot = $index) {
+          <div class="slot-consumers-container">
             <div class="slot-consumers-header">
               Output slot {{slot}}: ({{slotConsumers.length}}
               <span i18n>
@@ -76,11 +69,8 @@ limitations under the License.
                 {consumers}}</span
               >)
             </div>
-
-            <div
-              *ngFor="let consumerOpInfo of slotConsumers"
-              class="consumer-section"
-            >
+            @for (consumerOpInfo of slotConsumers; track consumerOpInfo) {
+            <div class="consumer-section">
               <graph-op
                 [kind]="'consumer'"
                 [opName]="consumerOpInfo.op_name"
@@ -90,31 +80,31 @@ limitations under the License.
               >
               </graph-op>
             </div>
+            }
           </div>
+          }
         </div>
       </div>
-
-      <ng-template #noConsumers>
-        <div class="op-consumers-container">
-          (This op has {{opInfo.consumers.length}} output
-          <span i18n>
-            {opInfo.consumers.length, plural, =0 {tensor} =1 {tensor} other
-            {tensors}}</span
-          >
-          and no consumer.)
-        </div>
-      </ng-template>
+      } @else {
+      <div class="op-consumers-container">
+        (This op has {{opInfo.consumers.length}} output
+        <span i18n>
+          {opInfo.consumers.length, plural, =0 {tensor} =1 {tensor} other
+          {tensors}}</span
+        >
+        and no consumer.)
+      </div>
+      }
     </div>
-  </div>
-
-  <ng-template #opInfoMissing>
-    <span class="op-info-missing"> (Op info unavailable.) </span>
-  </ng-template>
-
-  <ng-template #noOpFocused>
+    } @else {
     <div class="no-op-focused">
       No graph op selected. Click a tensor name in the Graph Executions table to
       view the neighborhood of the tensor's op in its graph.
     </div>
+    }
+  </div>
+
+  <ng-template #opInfoMissing>
+    <span class="op-info-missing"> (Op info unavailable.) </span>
   </ng-template>
 </div>

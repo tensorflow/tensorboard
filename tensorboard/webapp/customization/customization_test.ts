@@ -33,7 +33,7 @@ export class CustomizableComponentType {}
  * Parent class that uses the <tb-customization> component.
  */
 @Component({
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'parent-component',
   template: `
@@ -65,7 +65,7 @@ export class ParentComponentModule {}
  * into the ParentComponent for some tests.
  */
 @Component({
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'customizable-component',
   template: ` <div>Showing Customized Text!</div> `,

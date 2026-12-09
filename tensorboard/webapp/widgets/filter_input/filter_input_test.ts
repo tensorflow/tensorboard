@@ -24,7 +24,7 @@ import {getAutocompleteOptions} from '../../testing/material';
 import {FilterInputModule} from './filter_input_module';
 
 @Component({
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'test',
   template: `
@@ -35,9 +35,9 @@ import {FilterInputModule} from './filter_input_module';
       #filterMatches="matAutocomplete"
       (optionSelected)="onCompletionAccepted($event.option.value)"
     >
-      <mat-option *ngFor="let completion of completions" [value]="completion">{{
-        completion
-      }}</mat-option>
+      @for (completion of completions; track completion) {
+      <mat-option [value]="completion">{{ completion }}</mat-option>
+      }
     </mat-autocomplete>
   `,
 })
@@ -47,7 +47,7 @@ class TestableInputWithCompletions {
 }
 
 @Component({
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'test',
   template: ` <tb-filter-input></tb-filter-input> `,

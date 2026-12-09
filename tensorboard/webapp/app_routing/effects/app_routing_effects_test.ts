@@ -49,7 +49,7 @@ import {
 import {AppRoutingEffects, TEST_ONLY} from './app_routing_effects';
 
 @Component({
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'test',
   template: '',

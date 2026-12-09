@@ -6,7 +6,7 @@ Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
 You may obtain a copy of the License at
 
-    http://www.apache.org/licenses/LICENSE-2.0
+http://www.apache.org/licenses/LICENSE-2.0
 
 Unless required by applicable law or agreed to in writing, software
 distributed under the License is distributed on an "AS IS" BASIS,
@@ -54,15 +54,16 @@ limitations under the License.
         >Link by step {{getLinkedTimeSelectionStartStep()}}
       </mat-checkbox>
     </div>
+    @if (isScalarColumnCustomizationEnabled) {
     <button
       mat-button
-      *ngIf="isScalarColumnCustomizationEnabled"
       [ngClass]="{'column-edit-menu-toggle':true, 'toggle-opened': isSlideOutMenuOpen}"
       (click)="onSlideOutToggled.emit()"
     >
       <mat-icon svgIcon="edit_24px"></mat-icon>
       Edit Table Columns
     </button>
+    }
   </div>
 
   <div class="control-row card-width">
@@ -94,13 +95,15 @@ limitations under the License.
     </div>
   </div>
 
-  <div class="control-row saving-pins" *ngIf="globalPinsFeatureEnabled">
+  @if (globalPinsFeatureEnabled) {
+  <div class="control-row saving-pins">
     <saving-pins-checkbox
       [isChecked]="isSavingPinsEnabled"
       (onCheckboxToggled)="onEnableSavingPinsToggled.emit(isSavingPinsEnabled)"
     >
     </saving-pins-checkbox>
   </div>
+  }
 </section>
 
 <section class="scalars">
@@ -202,7 +205,8 @@ When enabled, a non-monotonic time series composed of N monotonic pieces will be
   </div>
 </section>
 
-<section class="image" *ngIf="isImageSupportEnabled">
+@if (isImageSupportEnabled) {
+<section class="image">
   <h3 class="section-title">Images</h3>
   <div class="control-row image-brightness">
     <div class="control-name" id="image-brightness-label">Brightness</div>
@@ -234,7 +238,6 @@ When enabled, a non-monotonic time series composed of N monotonic pieces will be
       </button>
     </div>
   </div>
-
   <div class="control-row image-contrast">
     <div class="control-name" id="image-constrast-label">Contrast</div>
     <div class="slider-row">
@@ -265,7 +268,6 @@ When enabled, a non-monotonic time series composed of N monotonic pieces will be
       </button>
     </div>
   </div>
-
   <div class="control-row image-show-actual-size">
     <mat-checkbox
       [checked]="imageShowActualSize"
@@ -274,3 +276,4 @@ When enabled, a non-monotonic time series composed of N monotonic pieces will be
     >
   </div>
 </section>
+}

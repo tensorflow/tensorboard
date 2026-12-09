@@ -29,7 +29,7 @@ const getDisabledPlugins = createSelector(
 );
 
 @Component({
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'plugin-selector',
   template: `
