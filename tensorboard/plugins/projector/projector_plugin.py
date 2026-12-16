@@ -455,6 +455,21 @@ class ProjectorPlugin(base_plugin.TBPlugin):
                 with tf.io.gfile.GFile(config_fpath, "r") as f:
                     file_content = f.read()
                 text_format.Parse(file_content, config)
+            if config.model_checkpoint_path:
+                # `model_checkpoint_path` is user controlled, just like the
+                # tensor, metadata, bookmark and sprite paths below. Confine it
+                # to the config directory before it reaches the checkpoint
+                # reader, which would otherwise disclose checkpoints outside
+                # the logdir through the config and tensor endpoints.
+                try:
+                    config.model_checkpoint_path = _rel_to_abs_asset_path(
+                        config.model_checkpoint_path, config_fpath
+                    )
+                except ValueError as e:
+                    logger.warning(
+                        "Ignoring projector config for run %s: %s", run_name, e
+                    )
+                    continue
             has_tensor_files = False
             for embedding in config.embeddings:
                 if embedding.tensor_path:
