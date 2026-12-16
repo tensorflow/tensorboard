@@ -23,6 +23,17 @@ $ source tf/bin/activate
 (tf)$ pip uninstall -y tb-nightly
 ```
 
+If you prefer [uv](https://github.com/astral-sh/uv), you can manage a
+development environment from the repository root with:
+
+```sh
+$ uv sync --extra tensorflow
+```
+
+This installs TensorFlow nightly and TensorBoard's runtime dependencies into
+`.venv`. Bazel doesn't use this environment, since it downloads its own Python
+runtime (see below).
+
 TensorBoard builds are done with [Bazel](https://bazel.build). The supported
 version is pinned in `.bazelversion` (currently Bazel 8.7.0) so local and CI
 builds use the same incompatible-flag behavior and the same validated Bzlmod
