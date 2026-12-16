@@ -6,7 +6,7 @@ Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
 You may obtain a copy of the License at
 
-    http://www.apache.org/licenses/LICENSE-2.0
+http://www.apache.org/licenses/LICENSE-2.0
 
 Unless required by applicable law or agreed to in writing, software
 distributed under the License is distributed on an "AS IS" BASIS,
@@ -17,13 +17,15 @@ limitations under the License.
 
 <div>
   <ng-container>
+    @if (prospectiveStep !== null) {
     <div
       #prospectiveFobWrapper
-      *ngIf="prospectiveStep !== null"
       class="time-fob-wrapper"
       [style.transform]="getCssTranslatePxForProspectiveFob()"
     >
-      <div *ngIf="showExtendedLine" class="extended-line"></div>
+      @if (showExtendedLine) {
+      <div class="extended-line"></div>
+      }
       <card-fob
         [ngClass]="isVertical() ? 'vertical-fob' : 'horizontal-fob'"
         [allowRemoval]="false"
@@ -31,6 +33,7 @@ limitations under the License.
         [step]="prospectiveStep"
       ></card-fob>
     </div>
+    }
     <div
       class="prospective-fob-area"
       [ngClass]="isVertical() ? 'vertical-prospective-area' : 'horizontal-prospective-area'"
@@ -39,17 +42,18 @@ limitations under the License.
       (mouseleave)="onProspectiveAreaMouseLeave()"
     ></div>
   </ng-container>
+  @if (timeSelection) {
   <div
     #startFobWrapper
     class="time-fob-wrapper"
     [style.transform]="getCssTranslatePxForStartFob()"
-    *ngIf="timeSelection"
   >
+    @if (showExtendedLine) {
     <div
-      *ngIf="showExtendedLine"
       class="extended-line"
       (mousedown)="startDrag(Fob.START, TimeSelectionAffordance.EXTENDED_LINE, $event)"
     ></div>
+    }
     <card-fob
       class="startFob"
       [allowRemoval]="allowFobRemoval || timeSelection.end !== null"
@@ -60,17 +64,18 @@ limitations under the License.
       (fobRemoved)="onFobRemoved(Fob.START)"
     ></card-fob>
   </div>
+  } @if (timeSelection && timeSelection.end) {
   <div
     #endFobWrapper
-    *ngIf="timeSelection && timeSelection.end"
     class="time-fob-wrapper"
     [style.transform]="getCssTranslatePxForEndFob()"
   >
+    @if (showExtendedLine) {
     <div
-      *ngIf="showExtendedLine"
       class="extended-line"
       (mousedown)="startDrag(Fob.END, TimeSelectionAffordance.EXTENDED_LINE, $event)"
     ></div>
+    }
     <card-fob
       class="endFob"
       [ngClass]="isVertical() ? 'vertical-fob' : 'horizontal-fob'"
@@ -80,4 +85,5 @@ limitations under the License.
       (fobRemoved)="onFobRemoved(Fob.END)"
     ></card-fob>
   </div>
+  }
 </div>

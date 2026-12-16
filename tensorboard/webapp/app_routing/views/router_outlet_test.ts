@@ -36,7 +36,7 @@ import {RouterOutletComponent} from './router_outlet_component';
 import {RouterOutletContainer} from './router_outlet_container';
 
 @Component({
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'first',
   template: 'I am a test',
@@ -44,7 +44,7 @@ import {RouterOutletContainer} from './router_outlet_container';
 class FirstTestableComponent {}
 
 @Component({
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'second',
   template: 'I am inevitable',

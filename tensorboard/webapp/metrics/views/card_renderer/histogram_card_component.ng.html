@@ -6,7 +6,7 @@ Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
 You may obtain a copy of the License at
 
-    http://www.apache.org/licenses/LICENSE-2.0
+http://www.apache.org/licenses/LICENSE-2.0
 
 Unless required by applicable law or agreed to in writing, software
 distributed under the License is distributed on an "AS IS" BASIS,
@@ -25,13 +25,15 @@ limitations under the License.
       [isClosestStepHighlighted]="isClosestStepHighlighted"
     ></vis-linked-time-selection-warning>
   </div>
-  <div class="run" *ngIf="runId !== null">
+  @if (runId !== null) {
+  <div class="run">
     <span
       class="dot"
       [ngStyle]="{backgroundColor: runColorScale(runId)}"
     ></span>
     <card-run-name class="run-text" [runId]="runId"></card-run-name>
   </div>
+  }
   <span class="controls">
     <button
       mat-icon-button
@@ -56,12 +58,14 @@ limitations under the License.
       ></mat-icon>
     </button>
   </span>
-  <span class="spinner" *ngIf="loadState === DataLoadState.LOADING">
+  @if (loadState === DataLoadState.LOADING) {
+  <span class="spinner">
     <mat-spinner diameter="18"></mat-spinner>
   </span>
+  }
 </div>
+@if (runId !== null && data && data.length) {
 <tb-histogram
-  *ngIf="runId !== null && data && data.length; else noData"
   [data]="data"
   [mode]="mode"
   [timeProperty]="timeProperty(xAxisType)"
@@ -70,8 +74,6 @@ limitations under the License.
   (onLinkedTimeSelectionChanged)="onLinkedTimeSelectionChanged.emit($event)"
   (onLinkedTimeToggled)="onLinkedTimeToggled.emit()"
 ></tb-histogram>
-<ng-template #noData>
-  <div *ngIf="loadState === DataLoadState.FAILED" class="empty-message">
-    Data failed to load.
-  </div>
-</ng-template>
+} @else { @if (loadState === DataLoadState.FAILED) {
+<div class="empty-message">Data failed to load.</div>
+} }

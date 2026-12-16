@@ -29,7 +29,7 @@ export interface AlertTypeDisplay {
 }
 
 @Component({
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'alerts-component',
   templateUrl: './alerts_component.ng.html',

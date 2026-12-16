@@ -35,7 +35,7 @@ const util = {
 };
 
 @Component({
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'feature-flag-modal-trigger',
   template: ``,

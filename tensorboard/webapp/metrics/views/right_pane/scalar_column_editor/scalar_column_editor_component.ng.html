@@ -6,7 +6,7 @@ Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
 You may obtain a copy of the License at
 
-    http://www.apache.org/licenses/LICENSE-2.0
+http://www.apache.org/licenses/LICENSE-2.0
 
 Unless required by applicable law or agreed to in writing, software
 distributed under the License is distributed on an "AS IS" BASIS,
@@ -51,9 +51,9 @@ limitations under the License.
   let-headers="headers"
   let-dataTableMode="dataTableMode"
 >
+  @for (header of headers; track header.name) {
   <div
     class="header-list-item"
-    *ngFor="let header of headers;"
     draggable="true"
     (dragstart)="dragStart(header)"
     (dragend)="dragEnd(dataTableMode)"
@@ -66,4 +66,5 @@ limitations under the License.
       ><tb-data-table-header [header]="header"></tb-data-table-header
     ></mat-checkbox>
   </div>
+  }
 </ng-template>

@@ -26,23 +26,23 @@ import {ExperimentAlias} from '../../experiments/types';
  * this experiment from others.
  */
 @Component({
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'tb-experiment-alias',
   template: `
     <span class="alias-number">{{ alias.aliasNumber }}</span>
+    @if (aliasEditable) {
     <content-wrapping-input
-      *ngIf="aliasEditable; else noEditAliasName"
       placeholder="Alias for experiment"
       [style]="isAliasNameLegal ? 'high-contrast' : 'error'"
       [value]="alias.aliasText"
       (onValueChange)="aliasChanged.emit($event)"
     ></content-wrapping-input>
-    <ng-template #noEditAliasName>
-      <span [class.illegal]="!isAliasNameLegal" [title]="title">{{
-        alias.aliasText
-      }}</span>
-    </ng-template>
+    } @else {
+    <span [class.illegal]="!isAliasNameLegal" [title]="title">{{
+      alias.aliasText
+    }}</span>
+    }
   `,
   styleUrls: [`experiment_alias_component.css`],
 })

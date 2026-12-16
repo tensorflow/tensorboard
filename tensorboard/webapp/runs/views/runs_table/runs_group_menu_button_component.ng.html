@@ -6,7 +6,7 @@ Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
 You may obtain a copy of the License at
 
-    http://www.apache.org/licenses/LICENSE-2.0
+http://www.apache.org/licenses/LICENSE-2.0
 
 Unless required by applicable law or agreed to in writing, software
 distributed under the License is distributed on an "AS IS" BASIS,
@@ -23,20 +23,20 @@ limitations under the License.
 </button>
 <mat-menu #groupByMenu="matMenu" class="run-table-color-group-by">
   <div class="label">Color runs by</div>
+  @if (showExperimentsGroupBy) {
   <button
-    *ngIf="showExperimentsGroupBy"
     mat-menu-item
     role="menuitemradio"
     data-value="experiment"
     [attr.aria-checked]="selectedGroupBy.key === GroupByKey.EXPERIMENT"
     (click)="onGroupByChange.emit({key: GroupByKey.EXPERIMENT})"
   >
-    <mat-icon
-      *ngIf="selectedGroupBy.key === GroupByKey.EXPERIMENT"
-      svgIcon="done_24px"
-    ></mat-icon>
+    @if (selectedGroupBy.key === GroupByKey.EXPERIMENT) {
+    <mat-icon svgIcon="done_24px"></mat-icon>
+    }
     <span>Experiment</span>
   </button>
+  }
   <button
     mat-menu-item
     role="menuitemradio"
@@ -44,10 +44,9 @@ limitations under the License.
     [attr.aria-checked]="selectedGroupBy.key === GroupByKey.RUN"
     (click)="onGroupByChange.emit({key: GroupByKey.RUN})"
   >
-    <mat-icon
-      *ngIf="selectedGroupBy.key === GroupByKey.RUN"
-      svgIcon="done_24px"
-    ></mat-icon>
+    @if (selectedGroupBy.key === GroupByKey.RUN) {
+    <mat-icon svgIcon="done_24px"></mat-icon>
+    }
     <span>Run</span>
   </button>
   <button
@@ -57,17 +56,16 @@ limitations under the License.
     [attr.aria-checked]="selectedGroupBy.key === GroupByKey.REGEX || selectedGroupBy.key === GroupByKey.REGEX_BY_EXP"
     (click)="onGroupByRegexClick()"
   >
-    <mat-icon
-      *ngIf="selectedGroupBy.key === GroupByKey.REGEX || selectedGroupBy.key === GroupByKey.REGEX_BY_EXP"
-      svgIcon="done_24px"
-    ></mat-icon>
+    @if (selectedGroupBy.key === GroupByKey.REGEX || selectedGroupBy.key ===
+    GroupByKey.REGEX_BY_EXP) {
+    <mat-icon svgIcon="done_24px"></mat-icon>
+    }
     <span>Regex</span>
-    <span *ngIf="selectedGroupBy.key === GroupByKey.REGEX"
-      ><strong> By Run Name</strong></span
-    >
-    <span *ngIf="selectedGroupBy.key === GroupByKey.REGEX_BY_EXP"
-      ><strong> By Experiment Alias / Name</strong></span
-    >
+    @if (selectedGroupBy.key === GroupByKey.REGEX) {
+    <span><strong> By Run Name</strong></span>
+    } @if (selectedGroupBy.key === GroupByKey.REGEX_BY_EXP) {
+    <span><strong> By Experiment Alias / Name</strong></span>
+    }
   </button>
   <button
     mat-menu-item
@@ -77,7 +75,10 @@ limitations under the License.
     class="display-regex-string"
   >
     <mat-icon svgIcon="edit_24px"></mat-icon>
-    <span *ngIf="regexString">{{regexString}}</span>
-    <span *ngIf="!regexString" class="none-set-string">(none set)</span>
+    @if (regexString) {
+    <span>{{regexString}}</span>
+    } @if (!regexString) {
+    <span class="none-set-string">(none set)</span>
+    }
   </button>
 </mat-menu>

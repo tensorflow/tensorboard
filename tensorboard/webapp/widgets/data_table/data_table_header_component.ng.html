@@ -12,20 +12,16 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -->
 
-<div class="header-container" [ngSwitch]="header.type">
-  <mat-icon
-    *ngSwitchCase="ColumnHeaderType.VALUE_CHANGE"
-    svgIcon="change_history_24px"
-  ></mat-icon>
-  <mat-icon
-    *ngSwitchCase="ColumnHeaderType.PERCENTAGE_CHANGE"
-    svgIcon="change_history_24px"
-  ></mat-icon>
-  <mat-icon
-    *ngSwitchCase="ColumnHeaderType.RAW_CHANGE"
-    svgIcon="change_history_24px"
-  ></mat-icon>
-  <div *ngSwitchDefault class="extra-right-padding"></div>
+<div class="header-container">
+  @switch (header.type) { @case (ColumnHeaderType.VALUE_CHANGE) {
+  <mat-icon svgIcon="change_history_24px"></mat-icon>
+  } @case (ColumnHeaderType.PERCENTAGE_CHANGE) {
+  <mat-icon svgIcon="change_history_24px"></mat-icon>
+  } @case (ColumnHeaderType.RAW_CHANGE) {
+  <mat-icon svgIcon="change_history_24px"></mat-icon>
+  } @default {
+  <div class="extra-right-padding"></div>
+  } }
 
   <span
     [ngClass]="getSpecialTypeClasses(header.type)"

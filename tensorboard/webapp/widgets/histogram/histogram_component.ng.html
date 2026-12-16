@@ -6,7 +6,7 @@ Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
 You may obtain a copy of the License at
 
-    http://www.apache.org/licenses/LICENSE-2.0
+http://www.apache.org/licenses/LICENSE-2.0
 
 Unless required by applicable law or agreed to in writing, software
 distributed under the License is distributed on an "AS IS" BASIS,
@@ -26,12 +26,11 @@ limitations under the License.
     <g #xAxis></g>
     <g class="tooltip">
       <!-- d3 places axis label at 9px below from the top edge. -->
-      <g
-        *ngIf="tooltipData"
-        [style.transform]="getCssTranslatePx(tooltipData.xAxis.position, 9)"
-      >
+      @if (tooltipData) {
+      <g [style.transform]="getCssTranslatePx(tooltipData.xAxis.position, 9)">
         <text>{{tooltipData.xAxis.label}}</text>
       </g>
+      }
     </g>
   </svg>
   <div class="axis y-axis">
@@ -39,36 +38,34 @@ limitations under the License.
       <g #yAxis></g>
       <!-- d3 places axis label at 9px right from the left edge. -->
       <g class="tooltip" [style.transform]="getCssTranslatePx(9, 0)">
-        <g
-          *ngIf="tooltipData"
-          [style.transform]="getGroupTransform(tooltipData.closestDatum)"
-        >
+        @if (tooltipData) {
+        <g [style.transform]="getGroupTransform(tooltipData.closestDatum)">
           <text [attr.y]="tooltipData.yAxis.position">
             {{tooltipData.yAxis.label}}
           </text>
         </g>
+        }
       </g>
     </svg>
     <!-- Disable the feature when in non-offset and non-step mode. -->
-    <ng-container *ngIf="isTimeSelectionEnabled(timeSelection)">
-      <histogram-card-fob-controller
-        class="histogram-card-fob"
-        [timeSelection]="timeSelection"
-        [steps]="getSteps()"
-        [temporalScale]="scales!.temporalScale"
-        (onTimeSelectionChanged)="onLinkedTimeSelectionChanged.emit($event)"
-        (onTimeSelectionToggled)="onLinkedTimeToggled.emit()"
-      ></histogram-card-fob-controller>
-    </ng-container>
+    @if (isTimeSelectionEnabled(timeSelection)) {
+    <histogram-card-fob-controller
+      class="histogram-card-fob"
+      [timeSelection]="timeSelection"
+      [steps]="getSteps()"
+      [temporalScale]="scales!.temporalScale"
+      (onTimeSelectionChanged)="onLinkedTimeSelectionChanged.emit($event)"
+      (onTimeSelectionToggled)="onLinkedTimeToggled.emit()"
+    ></histogram-card-fob-controller>
+    }
   </div>
   <svg #content class="content">
     <g class="grid">
-      <g
-        *ngFor="let tick of getGridTickYLocs()"
-        [style.transform]="getCssTranslatePx(0, tick)"
-      >
+      @for (tick of getGridTickYLocs(); track tick) {
+      <g [style.transform]="getCssTranslatePx(0, tick)">
         <line class="tick" x2="100%"></line>
       </g>
+      }
     </g>
 
     <g
@@ -76,8 +73,8 @@ limitations under the License.
       [class.histograms]="true"
       [class.linked-time-single-step]="timeSelection && !timeSelection.end"
     >
+      @for (datum of data; track trackByWallTime($index, datum)) {
       <g
-        *ngFor="let datum of data; trackBy: trackByWallTime;"
         [style.transform]="getGroupTransform(datum)"
         [class.histogram]="true"
         [class.no-color]="!isDatumInTimeSelectionRange(datum)"
@@ -86,14 +83,12 @@ limitations under the License.
         (mouseleave)="updateColorOnHover($event, datum, false)"
         (click)="onLinkedTimeRangeChanged(datum)"
       >
-        <line
-          *ngIf="mode === HistogramMode.OFFSET"
-          class="baseline"
-          x2="100%"
-        ></line>
+        @if (mode === HistogramMode.OFFSET) {
+        <line class="baseline" x2="100%"></line>
+        }
         <path [attr.d]="getHistogramPath(datum)"></path>
+        @if (tooltipData) {
         <circle
-          *ngIf="tooltipData"
           r="2"
           [style.transform]="getCssTranslatePx(
           getUiCoordFromBinForContent(
@@ -110,18 +105,22 @@ limitations under the License.
           ).y
         )"
         ></circle>
+        }
       </g>
+      }
     </g>
 
-    <g class="tooltip" *ngIf="tooltipData">
+    @if (tooltipData) {
+    <g class="tooltip">
       <g [style.transform]="getGroupTransform(tooltipData.closestDatum)">
         <path [attr.d]="getHistogramPath(tooltipData.closestDatum)"></path>
+        @if (tooltipData.closestBin) {
         <circle
-          *ngIf="tooltipData.closestBin"
           r="2"
           [attr.cx]="getUiCoordFromBinForContent(tooltipData.closestBin).x"
           [attr.cy]="getUiCoordFromBinForContent(tooltipData.closestBin).y"
         ></circle>
+        }
       </g>
       <g
         class="value-label"
@@ -136,5 +135,6 @@ limitations under the License.
         <text x="3" y="-3">{{tooltipData.value.label}}</text>
       </g>
     </g>
+    }
   </svg>
 </div>

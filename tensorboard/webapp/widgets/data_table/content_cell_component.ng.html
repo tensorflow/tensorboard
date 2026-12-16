@@ -12,25 +12,28 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -->
 
-<ng-container [ngSwitch]="header.type">
-  <div *ngSwitchCase="ColumnHeaderType.VALUE_CHANGE" class="cell">
-    <ng-container
-      *ngTemplateOutlet="arrow; context: {$implicit: datum}"
-    ></ng-container>
-    {{ getFormattedDataForColumn() }}
-  </div>
-  <div *ngSwitchCase="ColumnHeaderType.PERCENTAGE_CHANGE" class="cell">
-    <ng-container
-      *ngTemplateOutlet="arrow; context: {$implicit: datum}"
-    ></ng-container>
-    {{ getFormattedDataForColumn() }}
-  </div>
-  <div *ngSwitchDefault class="cell extra-right-padding">
-    {{ getFormattedDataForColumn() }}
-  </div>
-  <ng-content></ng-content>
-</ng-container>
+@switch (header.type) { @case (ColumnHeaderType.VALUE_CHANGE) {
+<div class="cell">
+  <ng-container
+    *ngTemplateOutlet="arrow; context: {$implicit: datum}"
+  ></ng-container>
+  {{ getFormattedDataForColumn() }}
+</div>
+} @case (ColumnHeaderType.PERCENTAGE_CHANGE) {
+<div class="cell">
+  <ng-container
+    *ngTemplateOutlet="arrow; context: {$implicit: datum}"
+  ></ng-container>
+  {{ getFormattedDataForColumn() }}
+</div>
+} @default {
+<div class="cell extra-right-padding">{{ getFormattedDataForColumn() }}</div>
+} }
+<ng-content></ng-content>
 <ng-template #arrow let-value>
-  <mat-icon *ngIf="value >= 0" svgIcon="arrow_upward_24px"></mat-icon>
-  <mat-icon *ngIf="value < 0" svgIcon="arrow_downward_24px"></mat-icon>
+  @if (value >= 0) {
+  <mat-icon svgIcon="arrow_upward_24px"></mat-icon>
+  } @if (value < 0) {
+  <mat-icon svgIcon="arrow_downward_24px"></mat-icon>
+  }
 </ng-template>

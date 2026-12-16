@@ -4,7 +4,7 @@ Copyright 2023 The TensorFlow Authors. All Rights Reserved.
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
 You may obtain a copy of the License at
-    http://www.apache.org/licenses/LICENSE-2.0
+http://www.apache.org/licenses/LICENSE-2.0
 Unless required by applicable law or agreed to in writing, software
 distributed under the License is distributed on an "AS IS" BASIS,
 WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
@@ -23,39 +23,37 @@ limitations under the License.
 >
   <ng-content></ng-content>
   <tb-data-table-header [header]="header"></tb-data-table-header>
+  @if (header.sortable) {
   <button
     mat-icon-button
-    *ngIf="header.sortable"
     class="sorting-icon-container"
     (click)="$event.stopPropagation(); headerClickedHandler()"
   >
+    @if ( sortingInfo.order === SortingOrder.ASCENDING || header.name !==
+    sortingInfo.name ) {
     <mat-icon
-      *ngIf="
-            sortingInfo.order === SortingOrder.ASCENDING ||
-            header.name !== sortingInfo.name
-          "
       [ngClass]="
             header.name === sortingInfo.name ? 'show' : 'show-on-hover'
           "
       svgIcon="arrow_upward_24px"
     ></mat-icon>
+    } @if ( sortingInfo.order === SortingOrder.DESCENDING && header.name ===
+    sortingInfo.name ) {
     <mat-icon
-      *ngIf="
-            sortingInfo.order === SortingOrder.DESCENDING &&
-            header.name === sortingInfo.name
-          "
       [ngClass]="
             header.name === sortingInfo.name ? 'show' : 'show-on-hover'
           "
       svgIcon="arrow_downward_24px"
     ></mat-icon>
+    }
   </button>
+  } @if ((header.removable || header.sortable) && !disableContextMenu) {
   <button
     mat-icon-button
-    *ngIf="(header.removable || header.sortable) && !disableContextMenu"
     class="context-menu-container show-on-hover"
     (click)="onContextMenuOpened($event)"
   >
     <mat-icon svgIcon="more_vert_24px"></mat-icon>
   </button>
+  }
 </div>

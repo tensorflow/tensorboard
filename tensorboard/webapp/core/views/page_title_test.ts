@@ -116,7 +116,7 @@ describe('page title test', () => {
 });
 
 @Component({
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'my-tester',
   template: ` <page-title></page-title> `,

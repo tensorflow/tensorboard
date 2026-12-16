@@ -23,22 +23,23 @@ import {
   standalone: false,
   selector: 'line-chart-grid-view',
   template: `<svg>
+    @for (tick of getXTicks(); track tick) {
     <line
-      *ngFor="let tick of getXTicks()"
       [class.zero]="tick === 0"
       [attr.x1]="getDomX(tick)"
       y1="0"
       [attr.x2]="getDomX(tick)"
       [attr.y2]="domDim.height"
     ></line>
+    } @for (tick of getYTicks(); track tick) {
     <line
-      *ngFor="let tick of getYTicks()"
       [class.zero]="tick === 0"
       x1="0"
       [attr.y1]="getDomY(tick)"
       [attr.x2]="domDim.width"
       [attr.y2]="getDomY(tick)"
     ></line>
+    }
   </svg>`,
   styles: [
     `
