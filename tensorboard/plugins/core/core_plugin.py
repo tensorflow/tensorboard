@@ -582,7 +582,7 @@ load just once at startup. Must be non-negative. (default: %(default)s)\
 The default "auto" option will conditionally use threads for legacy reloading
 and a child process for DB import reloading. The "process" option is only
 useful with DB import mode. The "blocking" option will block startup until
-reload finishes, and requires --load_interval=0. (default: %(default)s)\
+reload finishes, and requires --reload_interval=0. (default: %(default)s)\
 """,
         )
 

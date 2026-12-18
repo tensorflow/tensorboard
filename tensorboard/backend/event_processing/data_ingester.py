@@ -133,7 +133,7 @@ class LocalDataIngester(ingester.DataIngester):
         elif self._reload_task == "blocking":
             if self._reload_interval != 0:
                 raise ValueError(
-                    "blocking reload only allowed with load_interval=0"
+                    "blocking reload only allowed with reload_interval=0"
                 )
             _reload()
         else:
