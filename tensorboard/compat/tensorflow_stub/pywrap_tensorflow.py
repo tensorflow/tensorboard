@@ -21,6 +21,15 @@ import struct
 from . import errors
 from .io import gfile
 
+try:
+    import google_crc32c as _google_crc32c
+except ImportError:
+    _google_crc32c = None
+# Use `google-crc32c` only with its C extension: its pure-Python fallback is
+# no faster than the implementation below.
+if getattr(_google_crc32c, "implementation", None) != "c":
+    _google_crc32c = None
+
 
 TFE_DEVICE_PLACEMENT_WARN = 0
 TFE_DEVICE_PLACEMENT_SILENT_FOR_INT32 = 0
@@ -157,11 +166,20 @@ def crc_finalize(crc):
 def crc32c(data):
     """Compute CRC-32C checksum of the data.
 
+    Uses the C implementation of the `google-crc32c` package when it is
+    installed, and a pure-Python implementation otherwise. The checksum is
+    computed for every record read or written without TensorFlow, so the C
+    implementation makes reading and writing event files much faster.
+
     Args:
       data: byte array, string or iterable over bytes.
     Returns:
       32-bit CRC-32C checksum of data as long.
     """
+    if _google_crc32c is not None and isinstance(
+        data, (bytes, bytearray, memoryview)
+    ):
+        return _google_crc32c.value(data)
     return crc_finalize(crc_update(CRC_INIT, data))
 
 
