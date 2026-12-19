@@ -4539,6 +4539,9 @@ describe('metrics reducers', () => {
     describe('#metricsClearAllPinnedCards', () => {
       it('unpins all pinned cards', () => {
         const beforeState = buildMetricsState({
+          unresolvedImportedPinnedCards: [
+            {tag: 'missing', plugin: PluginType.SCALARS},
+          ],
           cardMetadataMap: {
             card1: createScalarCardMetadata(),
             pinnedCopy1: createScalarCardMetadata(),

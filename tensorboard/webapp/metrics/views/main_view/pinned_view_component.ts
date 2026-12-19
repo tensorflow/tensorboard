@@ -48,7 +48,7 @@ import {CardIdWithMetadata} from '../metrics_view_types';
           }
         </span>
       </div>
-      @if (cardIdsWithMetadata.length > 0 && globalPinsEnabled) {
+      @if (showClearAllPins) {
       <div class="right-items">
         <button
           mat-stroked-button
@@ -76,6 +76,6 @@ export class PinnedViewComponent {
   @Input() cardObserver!: CardObserver;
   @Input() cardIdsWithMetadata!: CardIdWithMetadata[];
   @Input() lastPinnedCardTime: number | null = null;
-  @Input() globalPinsEnabled: boolean = false;
+  @Input() showClearAllPins: boolean = false;
   @Output() onClearAllPinsClicked = new EventEmitter<void>();
 }

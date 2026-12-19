@@ -12,7 +12,13 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 ==============================================================================*/
-import {ChangeDetectionStrategy, Component, Input, Signal} from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  Input,
+  Signal,
+} from '@angular/core';
 import {toSignal} from '@angular/core/rxjs-interop';
 import {Store} from '@ngrx/store';
 import {map, skip, startWith} from 'rxjs/operators';
@@ -20,7 +26,11 @@ import {State} from '../../../app_state';
 import {getEnableGlobalPins} from '../../../selectors';
 import {DeepReadonly} from '../../../util/types';
 import {metricsClearAllPinnedCards} from '../../actions';
-import {getLastPinnedCardTime, getPinnedCardsWithMetadata} from '../../store';
+import {
+  getLastPinnedCardTime,
+  getPinnedCardsWithMetadata,
+  getUnresolvedImportedPinnedCards,
+} from '../../store';
 import {CardObserver} from '../card_renderer/card_lazy_loader';
 import {CardIdWithMetadata} from '../metrics_view_types';
 
@@ -32,7 +42,7 @@ import {CardIdWithMetadata} from '../metrics_view_types';
       [cardIdsWithMetadata]="cardIdsWithMetadata()"
       [lastPinnedCardTime]="lastPinnedCardTime$ | async"
       [cardObserver]="cardObserver"
-      [globalPinsEnabled]="globalPinsEnabled()"
+      [showClearAllPins]="showClearAllPins()"
       (onClearAllPinsClicked)="onClearAllPinsClicked()"
     ></metrics-pinned-view-component>
   `,
@@ -57,14 +67,22 @@ export class PinnedViewContainer {
       // pins after page load.
       skip(1)
     );
-    this.globalPinsEnabled = this.store.selectSignal(getEnableGlobalPins);
+    const globalPinsEnabled = this.store.selectSignal(getEnableGlobalPins);
+    const unresolvedPins = this.store.selectSignal(
+      getUnresolvedImportedPinnedCards
+    );
+    this.showClearAllPins = computed(
+      () =>
+        globalPinsEnabled() &&
+        (this.cardIdsWithMetadata().length > 0 || unresolvedPins().length > 0)
+    );
   }
 
   readonly cardIdsWithMetadata: Signal<DeepReadonly<CardIdWithMetadata>[]>;
 
   readonly lastPinnedCardTime$;
 
-  readonly globalPinsEnabled;
+  readonly showClearAllPins;
 
   onClearAllPinsClicked() {
     this.store.dispatch(metricsClearAllPinnedCards());
