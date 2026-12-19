@@ -24,6 +24,17 @@ py_library(
 )
 
 py_test(
+    name = "pywrap_tensorflow_test",
+    size = "small",
+    srcs = ["pywrap_tensorflow_test.py"],
+    tags = ["support_notf"],
+    deps = [
+        ":tensorflow_stub",
+        "//tensorboard:test",
+    ],
+)
+
+py_test(
     name = "gfile_test",
     size = "small",
     srcs = ["io/gfile_test.py"],
