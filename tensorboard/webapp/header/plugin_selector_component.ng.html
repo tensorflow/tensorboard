@@ -20,11 +20,12 @@ limitations under the License.
   [selectedIndex]="getActivePluginIndex()"
   animationDuration="100ms"
 >
-  <mat-tab *ngFor="let plugin of activePlugins" [disabled]="!plugin.enabled">
+  @for (plugin of activePlugins; track plugin.id) {
+  <mat-tab [disabled]="!plugin.enabled">
     <ng-template mat-tab-label>
       <!-- Manually subscribe to the click event on the tab content element.
-      Cannot trust the selectedTabChange event since it is async and can cause
-      infinte loop. -->
+        Cannot trust the selectedTabChange event since it is async and can cause
+        infinte loop. -->
       <span
         class="plugin-name"
         (click)="onActivePluginSelection($event, plugin.id)"
@@ -34,20 +35,21 @@ limitations under the License.
       </span>
     </ng-template>
   </mat-tab>
+  }
 </mat-tab-group>
-<mat-form-field *ngIf="disabledPlugins.length > 0" subscriptSizing="dynamic">
+@if (disabledPlugins.length > 0) {
+<mat-form-field subscriptSizing="dynamic">
   <mat-label>Inactive</mat-label>
   <mat-select
     [value]="selectedPlugin"
     [hideSingleSelectionIndicator]="true"
     (selectionChange)="onDisabledPluginSelectionChanged($event)"
   >
-    <mat-option
-      *ngFor="let plugin of disabledPlugins"
-      [value]="plugin.id"
-      [attr.data-plugin-id]="plugin.id"
-    >
+    @for (plugin of disabledPlugins; track plugin.id) {
+    <mat-option [value]="plugin.id" [attr.data-plugin-id]="plugin.id">
       {{ plugin.tab_name }}
     </mat-option>
+    }
   </mat-select>
 </mat-form-field>
+}

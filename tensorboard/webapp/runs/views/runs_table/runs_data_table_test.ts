@@ -40,7 +40,7 @@ import {FilterInputModule} from '../../../widgets/filter_input/filter_input_modu
 import {RunsDataTable} from './runs_data_table';
 
 @Component({
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'testable-comp',
   template: `

@@ -6,7 +6,7 @@ Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
 You may obtain a copy of the License at
 
-    http://www.apache.org/licenses/LICENSE-2.0
+http://www.apache.org/licenses/LICENSE-2.0
 
 Unless required by applicable law or agreed to in writing, software
 distributed under the License is distributed on an "AS IS" BASIS,
@@ -20,8 +20,8 @@ limitations under the License.
     Graph Executions ({{ numGraphExecutions }})
   </div>
 
+  @if (numGraphExecutions !== null && numGraphExecutions > 0) {
   <cdk-virtual-scroll-viewport
-    *ngIf="numGraphExecutions !== null && numGraphExecutions > 0"
     itemSize="38"
     class="graph-executions-viewport"
     (scrolledIndexChange)="onScrolledIndexChange.emit($event)"
@@ -35,10 +35,12 @@ limitations under the License.
         [ngClass]="{'input-of-focus': isInputOfFocus(i)}"
       >
         <div class="graph-execution-index">
-          <div *ngIf="i === focusIndex" class="graph-execution-focus">▶</div>
-          {{ i }}
+          @if (i === focusIndex) {
+          <div class="graph-execution-focus">▶</div>
+          } {{ i }}
         </div>
-        <div *ngIf="graphExecutionData[i]; else dataLoading">
+        @if (graphExecutionData[i]) {
+        <div>
           <div class="tensor-name-and-op-type">
             <button
               class="tensor-name"
@@ -53,24 +55,24 @@ limitations under the License.
             </button>
             <div class="op-type">{{ graphExecutionData[i].op_type }}</div>
           </div>
-
+          @if (graphExecutionData[i].debug_tensor_value !== null) {
           <debug-tensor-value
-            *ngIf="graphExecutionData[i].debug_tensor_value !== null"
             [debugTensorValue]="parseDebugTensorValue({
                 tensorDebugMode: graphExecutionData[i].tensor_debug_mode,
                 array: graphExecutionData[i].debug_tensor_value
             })"
           >
           </debug-tensor-value>
+          }
         </div>
-
-        <ng-template #dataLoading class="tensor-item">
-          <div class="loading-spinner">
-            Loading...
-            <!-- TODO(cais): Use mat-spinner -->
-          </div>
-        </ng-template>
+        } @else {
+        <div class="loading-spinner">
+          Loading...
+          <!-- TODO(cais): Use mat-spinner -->
+        </div>
+        }
       </div>
     </div>
   </cdk-virtual-scroll-viewport>
+  }
 </div>

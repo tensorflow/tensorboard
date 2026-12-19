@@ -41,7 +41,7 @@ export interface StackFrameForDisplay {
 }
 
 @Component({
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'stack-trace-component',
   templateUrl: './stack_trace_component.ng.html',

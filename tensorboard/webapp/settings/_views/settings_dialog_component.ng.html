@@ -31,14 +31,12 @@ limitations under the License.
         [formControl]="reloadPeriodControl"
       />
     </mat-form-field>
-    <mat-error
-      *ngIf="
-            reloadPeriodControl.hasError('min') ||
-            reloadPeriodControl.hasError('required')
-          "
-    >
+    @if ( reloadPeriodControl.hasError('min') ||
+    reloadPeriodControl.hasError('required') ) {
+    <mat-error>
       Reload period has to be minimum of {{ MIN_RELOAD_PERIOD_IN_S }} seconds.
     </mat-error>
+    }
   </div>
 </div>
 <div>
@@ -51,7 +49,7 @@ limitations under the License.
       [formControl]="paginationControl"
     />
   </mat-form-field>
-  <mat-error *ngIf="paginationControl.invalid">
-    Page size has to be a positive integer.
-  </mat-error>
+  @if (paginationControl.invalid) {
+  <mat-error>Page size has to be a positive integer.</mat-error>
+  }
 </div>

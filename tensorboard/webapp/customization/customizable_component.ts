@@ -75,13 +75,13 @@ import {
  *    })
  */
 @Component({
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'tb-customization',
   template: `
-    <ng-container *ngIf="!customizableComponent">
-      <ng-content></ng-content>
-    </ng-container>
+    @if (!customizableComponent) {
+    <ng-content></ng-content>
+    }
   `,
 })
 export class CustomizableComponent implements OnInit {

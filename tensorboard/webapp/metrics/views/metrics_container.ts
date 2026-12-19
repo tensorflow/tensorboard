@@ -23,10 +23,9 @@ import {getRunsTableFullScreen} from '../../core/store/core_selectors';
   template: `
     <tb-dashboard-layout>
       <runs-selector sidebar></runs-selector>
-      <metrics-main-view
-        main
-        *ngIf="!runsTableFullScreen()"
-      ></metrics-main-view>
+      @if (!runsTableFullScreen()) {
+      <metrics-main-view main></metrics-main-view>
+      }
     </tb-dashboard-layout>
   `,
   styleUrls: ['metrics_container.css'],

@@ -21,23 +21,27 @@ limitations under the License.
   class="notification-icon-button"
   (click)="bellButtonClicked.emit()"
 >
-  <div *ngIf="hasUnreadMessages" class="red-dot"></div>
+  @if (hasUnreadMessages) {
+  <div class="red-dot"></div>
+  }
   <mat-icon svgIcon="notifications_none_24px"></mat-icon>
 </button>
 
 <mat-menu #menu="matMenu" class="notification-menu">
   <div>
-    <div *ngFor="let notification of notifications" class="menu-item">
+    @for (notification of notifications; track $index) {
+    <div class="menu-item">
       <div>
+        @if (notification.icon) {
         <mat-icon
-          *ngIf="notification.icon"
           svgIcon="{{ notification.icon }}"
           class="category-icon"
         ></mat-icon>
-        <ng-container [ngSwitch]="notification.category">
-          <span *ngSwitchCase="CategoryEnum.WHATS_NEW">What's new</span>
-        </ng-container>
-        <span *ngIf="notification.icon">・</span>
+        } @switch (notification.category) { @case (CategoryEnum.WHATS_NEW) {
+        <span>What's new</span>
+        } } @if (notification.icon) {
+        <span>・</span>
+        }
         <span [title]="notification.dateInMs | date:'full'"
           >{{ notification.dateInMs | date:'fullDate'}}</span
         >
@@ -49,15 +53,17 @@ limitations under the License.
           [markdown]="notification.content"
         ></markdown-renderer>
         <div class="extended-buttons">
+          @if (notification.fullNoteLink) {
           <a
-            *ngIf="notification.fullNoteLink"
             href="{{notification.fullNoteLink}}"
             target="_blank"
             rel="noreferrer noopener"
             >READ FULL</a
           >
+          }
         </div>
       </div>
     </div>
+    }
   </div>
 </mat-menu>

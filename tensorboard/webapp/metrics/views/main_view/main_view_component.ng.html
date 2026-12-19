@@ -6,7 +6,7 @@ Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
 You may obtain a copy of the License at
 
-    http://www.apache.org/licenses/LICENSE-2.0
+http://www.apache.org/licenses/LICENSE-2.0
 
 Unless required by applicable law or agreed to in writing, software
 distributed under the License is distributed on an "AS IS" BASIS,
@@ -79,19 +79,22 @@ limitations under the License.
 </div>
 <div class="split-content">
   <div cdkScrollable [class.main]="true" [class.filter-view]="showFilteredView">
+    @if (showFilteredView) {
     <metrics-filtered-view
-      *ngIf="showFilteredView"
       [cardObserver]="cardObserver"
     ></metrics-filtered-view>
+    }
     <!-- Always render the metrics-pinned-view as a performance optimization--it makes view transition
     from filtered view to card view quicker. -->
     <metrics-pinned-view
       [style.display]="showFilteredView ? 'none' : ''"
       [cardObserver]="cardObserver"
     ></metrics-pinned-view>
-    <div *ngIf="initialTagsLoading" class="loading-container">
+    @if (initialTagsLoading) {
+    <div class="loading-container">
       <mat-spinner diameter="36"></mat-spinner>
     </div>
+    }
     <!-- Always render the metrics-card-groups as a performance optimization--it makes view transition
     from filtered view to card view quicker. -->
     <metrics-card-groups
@@ -99,14 +102,15 @@ limitations under the License.
       [cardObserver]="cardObserver"
     ></metrics-card-groups>
   </div>
+  @if (isSidepaneOpen) {
   <div
-    *ngIf="isSidepaneOpen"
     class="slide-out-menu"
     [ngClass]="{'slide-out-menu-expanded':slideOutMenuOpen}"
   >
     <metrics-scalar-column-editor></metrics-scalar-column-editor>
   </div>
-  <div class="sidebar" *ngIf="isSidepaneOpen">
+  } @if (isSidepaneOpen) {
+  <div class="sidebar">
     <div class="header">
       <h2 class="title">Settings</h2>
       <button
@@ -120,4 +124,5 @@ limitations under the License.
     </div>
     <metrics-dashboard-right-pane></metrics-dashboard-right-pane>
   </div>
+  }
 </div>

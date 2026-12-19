@@ -27,7 +27,7 @@ import {
  * A text input field intended for filtering items.
  */
 @Component({
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'tb-filter-input',
   template: `

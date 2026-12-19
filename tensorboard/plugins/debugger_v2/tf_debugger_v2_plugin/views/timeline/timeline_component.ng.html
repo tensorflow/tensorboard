@@ -6,7 +6,7 @@ Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
 You may obtain a copy of the License at
 
-    http://www.apache.org/licenses/LICENSE-2.0
+http://www.apache.org/licenses/LICENSE-2.0
 
 Unless required by applicable law or agreed to in writing, software
 distributed under the License is distributed on an "AS IS" BASIS,
@@ -22,7 +22,8 @@ limitations under the License.
   </div>
 
   <div class="top-level-executions">
-    <div *ngIf="numExecutions" class="navigation-section">
+    @if (numExecutions) {
+    <div class="navigation-section">
       <!-- TODO(cais): Apply mat-icon-button. -->
       <button
         mat-button
@@ -43,9 +44,8 @@ limitations under the License.
       >
         &gt;
       </button>
-
+      @if (scrollBeginIndexUpperLimit > 0) {
       <mat-slider
-        *ngIf="scrollBeginIndexUpperLimit > 0"
         class="timeline-slider"
         step="1"
         [min]="0"
@@ -57,13 +57,13 @@ limitations under the License.
           [value]="scrollBeginIndex"
         />
       </mat-slider>
+      }
     </div>
-
-    <div *ngIf="numExecutions" class="execution-timeline">
-      <div
-        *ngFor="let displayDigest of displayExecutionDigests; index as i;"
-        (click)="onExecutionDigestClicked.emit(i)"
-      >
+    } @if (numExecutions) {
+    <div class="execution-timeline">
+      @for (displayDigest of displayExecutionDigests; track displayDigest; let i
+      = $index) {
+      <div (click)="onExecutionDigestClicked.emit(i)">
         <div
           class="execution-digest"
           [ngClass]="[
@@ -76,15 +76,13 @@ limitations under the License.
           {{ displayDigest.short_op_type }}
         </div>
       </div>
+      }
     </div>
-
-    <ng-container
-      *ngIf="activeRunId !== null && focusedExecutionIndex !== null"
+    } @if (activeRunId !== null && focusedExecutionIndex !== null) {
+    <tf-debugger-v2-execution-data
+      [focusedExecutionIndex]="focusedExecutionIndex"
     >
-      <tf-debugger-v2-execution-data
-        [focusedExecutionIndex]="focusedExecutionIndex"
-      >
-      </tf-debugger-v2-execution-data>
-    </ng-container>
+    </tf-debugger-v2-execution-data>
+    }
   </div>
 </div>

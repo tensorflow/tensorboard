@@ -30,7 +30,7 @@ import {
 import {LayoutContainer} from './layout_container';
 
 @Component({
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'sidebar',
   template: `sidebar content`,
@@ -38,7 +38,7 @@ import {LayoutContainer} from './layout_container';
 class Sidebar {}
 
 @Component({
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'main',
   template: `main content`,
@@ -46,7 +46,7 @@ class Sidebar {}
 class Main {}
 
 @Component({
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'testable-component',
   template: `

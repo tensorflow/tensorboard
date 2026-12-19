@@ -6,7 +6,7 @@ Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
 You may obtain a copy of the License at
 
-    http://www.apache.org/licenses/LICENSE-2.0
+http://www.apache.org/licenses/LICENSE-2.0
 
 Unless required by applicable law or agreed to in writing, software
 distributed under the License is distributed on an "AS IS" BASIS,
@@ -15,14 +15,14 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -->
 
-<div *ngIf="isGroupExpanded">
+@if (isGroupExpanded) {
+<div>
   <ng-container
     *ngTemplateOutlet="groupControls; context: {isBottomControl: false}"
   ></ng-container>
-
   <div class="card-grid" [style.grid-template-columns]="gridTemplateColumn">
+    @for (item of cardIdsWithMetadata; track trackByCards($index, item)) {
     <div
-      *ngFor="let item of cardIdsWithMetadata; trackBy: trackByCards"
       class="card-space"
       [ngClass]="{
           'full-width': cardsAtFullWidth.has(item.cardId) || cardStateMap[item.cardId]?.fullWidth,
@@ -39,18 +39,20 @@ limitations under the License.
       >
       </card-view>
     </div>
+    }
   </div>
-
   <ng-container
     *ngTemplateOutlet="groupControls; context: {isBottomControl: true}"
   ></ng-container>
 </div>
+}
 
 <ng-template #groupControls let-isBottomControl="isBottomControl">
-  <div class="group-controls" *ngIf="showPaginationControls">
+  @if (showPaginationControls) {
+  <div class="group-controls">
     <span class="prev-container">
+      @if (showPaginationControls) {
       <button
-        *ngIf="showPaginationControls"
         class="prev pagination-button"
         mat-button
         i18n-aria-label="A button that sets a group to the previous page."
@@ -60,13 +62,13 @@ limitations under the License.
       >
         Previous
       </button>
+      }
     </span>
-
     <span class="input-and-next-container">
-      <span *ngIf="showPaginationControls">
-        <span
-          *ngIf="showPaginationInput(isBottomControl)"
-          class="pagination-input"
+      @if (showPaginationControls) {
+      <span>
+        @if (showPaginationInput(isBottomControl)) {
+        <span class="pagination-input"
           ><input
             [value]="pageIndex + 1"
             type="number"
@@ -77,6 +79,7 @@ limitations under the License.
           />
           of {{ numPages }}</span
         >
+        }
         <button
           mat-button
           i18n-aria-label="A button that sets a group to the next page."
@@ -88,6 +91,8 @@ limitations under the License.
           Next
         </button>
       </span>
+      }
     </span>
   </div>
+  }
 </ng-template>

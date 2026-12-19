@@ -32,7 +32,7 @@ import {first} from 'rxjs/operators';
 import {CustomModal} from './custom_modal';
 
 @Component({
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'fake-modal-view-container',
   template: `

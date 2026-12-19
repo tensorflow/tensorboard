@@ -33,7 +33,7 @@ import {SettingsModule} from '../settings/settings_module';
 import {MatIconTestingModule} from './mat_icon_module';
 
 @Component({
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'test',
   template: 'hello',

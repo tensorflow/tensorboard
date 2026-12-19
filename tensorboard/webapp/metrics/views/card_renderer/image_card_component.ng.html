@@ -6,7 +6,7 @@ Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
 You may obtain a copy of the License at
 
-    http://www.apache.org/licenses/LICENSE-2.0
+http://www.apache.org/licenses/LICENSE-2.0
 
 Unless required by applicable law or agreed to in writing, software
 distributed under the License is distributed on an "AS IS" BASIS,
@@ -52,68 +52,64 @@ limitations under the License.
     </span>
   </div>
   <div class="line">
-    <span class="run" *ngIf="runId !== null">
+    @if (runId !== null) {
+    <span class="run">
       <span
         class="dot"
         [ngStyle]="{backgroundColor: runColorScale(runId)}"
       ></span>
       <card-run-name class="run-text" [runId]="runId"></card-run-name>
     </span>
+    }
     <div class="metadata">
-      <span class="step" *ngIf="stepIndex !== null && stepIndex < steps.length"
-        >Step {{ steps[stepIndex] | number }}</span
-      >
-      <span
-        class="sample"
-        *ngIf="sample !== null && numSample !== null && numSample > 1"
+      @if (stepIndex !== null && stepIndex < steps.length) {
+      <span class="step">Step {{ steps[stepIndex] | number }}</span>
+      } @if (sample !== null && numSample !== null && numSample > 1) {
+      <span class="sample"
         >Sample {{ sample + 1 | number }}/{{ numSample | number}}</span
       >
-      <mat-spinner
-        class="loading"
-        diameter="18"
-        *ngIf="loadState === DataLoadState.LOADING"
-      ></mat-spinner>
+      } @if (loadState === DataLoadState.LOADING) {
+      <mat-spinner class="loading" diameter="18"></mat-spinner>
+      }
     </div>
   </div>
 </div>
-<ng-container
-  *ngIf="stepIndex !== null && stepIndex < steps.length; else noImageData"
->
-  <div class="slider-row">
-    <mat-slider
-      class="step-slider"
-      color="primary"
-      [disabled]="steps.length <= 1"
-      [min]="0"
-      [max]="steps.length - 1"
-      [step]="1"
-    >
-      <input
-        matSliderThumb
-        (valueChange)="onSliderInput($event)"
-        [value]="stepIndex"
-      />
-    </mat-slider>
-    <div class="linked-time-wrapper" *ngIf="linkedTimeSelection">
-      <div
-        class="linked-time-tick"
-        *ngFor="let step of selectedSteps"
-        [style.left]="getLinkedTimeTickLeftStyle(step)"
-        [style.margin-left]="getLinkedTimeTickMarginLeftStyle(step)"
-      ></div>
-    </div>
-  </div>
-  <div class="img-container">
-    <img
-      alt="Image at step {{ steps[stepIndex] }}"
-      src="{{ imageUrl }}"
-      [ngStyle]="{'filter': cssFilter()}"
-      [includeFeatureFlags]="true"
+@if (stepIndex !== null && stepIndex < steps.length) {
+<div class="slider-row">
+  <mat-slider
+    class="step-slider"
+    color="primary"
+    [disabled]="steps.length <= 1"
+    [min]="0"
+    [max]="steps.length - 1"
+    [step]="1"
+  >
+    <input
+      matSliderThumb
+      (valueChange)="onSliderInput($event)"
+      [value]="stepIndex"
     />
+  </mat-slider>
+  @if (linkedTimeSelection) {
+  <div class="linked-time-wrapper">
+    @for (step of selectedSteps; track step) {
+    <div
+      class="linked-time-tick"
+      [style.left]="getLinkedTimeTickLeftStyle(step)"
+      [style.margin-left]="getLinkedTimeTickMarginLeftStyle(step)"
+    ></div>
+    }
   </div>
-</ng-container>
-<ng-template #noImageData>
-  <div *ngIf="loadState === DataLoadState.FAILED" class="empty-message">
-    Data failed to load.
-  </div>
-</ng-template>
+  }
+</div>
+<div class="img-container">
+  <img
+    alt="Image at step {{ steps[stepIndex] }}"
+    src="{{ imageUrl }}"
+    [ngStyle]="{'filter': cssFilter()}"
+    [includeFeatureFlags]="true"
+  />
+</div>
+} @else { @if (loadState === DataLoadState.FAILED) {
+<div class="empty-message">Data failed to load.</div>
+} }

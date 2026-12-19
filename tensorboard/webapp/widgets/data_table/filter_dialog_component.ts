@@ -28,7 +28,7 @@ import {
 } from './types';
 
 @Component({
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'tb-data-table-filter',
   templateUrl: 'filter_dialog_component.ng.html',

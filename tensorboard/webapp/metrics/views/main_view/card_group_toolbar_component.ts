@@ -38,18 +38,16 @@ import {
           title="{{ groupName }}"
           >{{ groupName }}</span
         >
-        <span *ngIf="numberOfCards > 1" class="group-card-count"
-          >{{ numberOfCards | number }} cards</span
-        >
+        @if (numberOfCards > 1) {
+        <span class="group-card-count">{{ numberOfCards | number }} cards</span>
+        }
       </span>
       <span class="expand-group-icon">
-        <mat-icon
-          *ngIf="isGroupExpanded; else expandMore"
-          svgIcon="expand_less_24px"
-        ></mat-icon>
-        <ng-template #expandMore>
-          <mat-icon svgIcon="expand_more_24px"></mat-icon>
-        </ng-template>
+        @if (isGroupExpanded) {
+        <mat-icon svgIcon="expand_less_24px"></mat-icon>
+        } @else {
+        <mat-icon svgIcon="expand_more_24px"></mat-icon>
+        }
       </span>
     </button>
   `,

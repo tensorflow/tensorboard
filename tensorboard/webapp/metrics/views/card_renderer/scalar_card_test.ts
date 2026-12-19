@@ -145,8 +145,8 @@ import {VisLinkedTimeSelectionWarningModule} from './vis_linked_time_selection_w
   selector: 'line-chart',
   template: `
     {{ tooltipData | json }}
+    @if (tooltipTemplate) {
     <ng-container
-      *ngIf="tooltipTemplate"
       [ngTemplateOutlet]="tooltipTemplate"
       [ngTemplateOutletContext]="{
         data: tooltipDataForTesting,
@@ -154,12 +154,13 @@ import {VisLinkedTimeSelectionWarningModule} from './vis_linked_time_selection_w
         cursorLocation: cursorLocationForTesting
       }"
     ></ng-container>
+    } @if (customChartOverlayTemplate) {
     <ng-container
-      *ngIf="customChartOverlayTemplate"
       [ngTemplateOutlet]="customChartOverlayTemplate"
       [ngTemplateOutletContext]="axisTemplateContext"
     >
     </ng-container>
+    }
   `,
 })
 class TestableLineChart {

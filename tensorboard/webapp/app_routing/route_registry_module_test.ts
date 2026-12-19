@@ -19,7 +19,7 @@ import {RouteRegistryModule} from './route_registry_module';
 import {RouteKind} from './types';
 
 @Component({
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'experiment',
   template: 'I am experiment',
@@ -27,7 +27,7 @@ import {RouteKind} from './types';
 class Experiment {}
 
 @Component({
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'experiments',
   template: 'List of experiment',
@@ -35,7 +35,7 @@ class Experiment {}
 class Experiments {}
 
 @Component({
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
   selector: 'not_found',
   template: 'Unknown route',
