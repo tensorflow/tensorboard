@@ -16,6 +16,7 @@
 
 import os
 import shutil
+from unittest import mock
 
 import tensorflow as tf
 
@@ -83,6 +84,25 @@ class EventFileInspectorTest(tf.test.TestCase):
         tags = efi.get_unique_tags(units[0].field_to_obs)
         self.assertEqual(["a", "b"], tags["scalars"])
         self.assertEqual(["c"], tags["histograms"])
+
+    def testInspectUsesFilenameOrder(self):
+        files = ["events.out.tfevents.100", "events.out.tfevents.200"]
+        for name, steps in zip(files, ((1, 2), (4, 3))):
+            with tf.io.TFRecordWriter(os.path.join(self.logdir, name)) as writer:
+                for step in steps:
+                    event = event_pb2.Event(step=step)
+                    event.summary.value.add(tag="loss", simple_value=1.0)
+                    writer.write(event.SerializeToString())
+
+        with mock.patch.object(tf.io.gfile, "listdir", return_value=files[::-1]):
+            unit = efi.get_inspection_units(logdir=self.logdir)[0]
+            events = efi.generators_from_logdir(self.logdir)[0]
+
+        stats = efi.get_dict_to_print(unit.field_to_obs)["scalars"]
+        self.assertEqual(stats["first_step"], 1)
+        self.assertEqual(stats["last_step"], 3)
+        self.assertEqual(stats["outoforder_steps"], [(4, 3)])
+        self.assertEqual([event.step for event in events], [1, 2, 4, 3])
 
     def testInspectAll(self):
         data = [
