@@ -156,8 +156,10 @@ class MultiplexerDataProvider(provider.DataProvider):
             for tag, metadata in tags_for_run.items():
                 events = self._multiplexer.Tensors(run, tag)
                 if events:
+                    # Keep the last write when timestamps tie.
+                    latest = max(reversed(events), key=lambda e: e.wall_time)
                     run_tag_to_last_scalar_datum[run][tag] = (
-                        _convert_scalar_event(events[-1])
+                        _convert_scalar_event(latest)
                     )
 
         return run_tag_to_last_scalar_datum
