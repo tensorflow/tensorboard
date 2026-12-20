@@ -24,6 +24,7 @@ from tensorboard.backend.event_processing import data_provider
 from tensorboard.backend.event_processing import (
     plugin_event_multiplexer as event_multiplexer,
 )
+from tensorboard.compat.proto import event_pb2
 from tensorboard.compat.proto import summary_pb2
 from tensorboard.data import provider as base_provider
 from tensorboard.plugins.graph import metadata as graph_metadata
@@ -363,6 +364,24 @@ class MultiplexerDataProviderTest(tf.test.TestCase):
                             last_event.tensor_proto
                         ).item(),
                     )
+
+    def test_read_last_scalars_uses_latest_wall_time(self):
+        logdir = os.path.join(self.logdir, "delayed")
+        tf.io.gfile.makedirs(logdir)
+        path = os.path.join(logdir, "events.out.tfevents.1")
+        with tf.io.TFRecordWriter(path) as writer:
+            for step, timestamp, value in [(1, 20, 7), (2, 20, 9), (3, 10, 4)]:
+                event = event_pb2.Event(step=step, wall_time=timestamp)
+                event.summary.value.add(tag="loss", simple_value=value)
+                writer.write(event.SerializeToString())
+
+        result = self.create_provider().read_last_scalars(
+            self.ctx,
+            experiment_id="unused",
+            plugin_name=scalar_metadata.PLUGIN_NAME,
+        )
+        datum = result["delayed"]["loss"]
+        self.assertEqual((datum.step, datum.wall_time, datum.value), (2, 20, 9))
 
     def test_list_tensors_all(self):
         provider = self.create_provider()
