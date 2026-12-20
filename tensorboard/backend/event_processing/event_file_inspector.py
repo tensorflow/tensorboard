@@ -354,7 +354,7 @@ def generators_from_logdir(logdir):
         itertools.chain(
             *[
                 generator_from_event_file(os.path.join(subdir, f))
-                for f in tf.io.gfile.listdir(subdir)
+                for f in sorted(tf.io.gfile.listdir(subdir))
                 if io_wrapper.IsTensorFlowEventsFile(os.path.join(subdir, f))
             ]
         )
@@ -392,7 +392,7 @@ def get_inspection_units(logdir="", event_file="", tag=""):
             generator = itertools.chain(
                 *[
                     generator_from_event_file(os.path.join(subdir, f))
-                    for f in tf.io.gfile.listdir(subdir)
+                    for f in sorted(tf.io.gfile.listdir(subdir))
                     if io_wrapper.IsTensorFlowEventsFile(
                         os.path.join(subdir, f)
                     )
