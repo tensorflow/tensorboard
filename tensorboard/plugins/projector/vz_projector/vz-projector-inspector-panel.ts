@@ -296,10 +296,10 @@ class InspectorPanel extends LegacyElementMixin(PolymerElement) {
       spriteElementImage.style.backgroundImage = backgroundImage;
       spriteElementImage.style.paddingBottom = paddingBottom;
       spriteElementImage.style.backgroundSize = backgroundSize;
-      const [row, col] = [
-        Math.floor(neighbor.index / nCols),
-        neighbor.index % nCols,
-      ];
+      // Isolating points changes their order but not the sprite sheet.
+      const spriteIndex = this.projector.dataSet.points[neighbor.index].index;
+      const row = Math.floor(spriteIndex / nCols);
+      const col = spriteIndex % nCols;
       const [top, left] = [
         (row / (nCols - 1)) * 100,
         (col / (nCols - 1)) * 100,
