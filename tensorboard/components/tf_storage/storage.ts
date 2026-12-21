@@ -89,7 +89,15 @@ export const {
   disposeBinding: disposeObjectBinding,
 } = makeBindings(
   (s) => JSON.parse(atob(s)) as Record<string, string>,
-  (o) => btoa(JSON.stringify(o))
+  (o) => {
+    // Preserve existing URLs by escaping only the code units btoa rejects.
+    // JSON.parse restores both halves of a surrogate pair on read.
+    const json = JSON.stringify(o).replace(
+      /[\u0100-\uffff]/g,
+      (c) => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0')
+    );
+    return btoa(json);
+  }
 );
 export interface StorageOptions<T> {
   defaultValue?: T;
