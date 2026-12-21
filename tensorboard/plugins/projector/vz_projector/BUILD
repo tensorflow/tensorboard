@@ -131,6 +131,7 @@ tf_ts_library(
     testonly = True,
     srcs = [
         "knn_test.ts",
+        "vz-projector-inspector-panel_test.ts",
     ],
     deps = [
         ":vz_projector",
