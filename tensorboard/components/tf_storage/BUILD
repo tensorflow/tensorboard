@@ -1,4 +1,4 @@
-load("//tensorboard/defs:defs.bzl", "tf_ts_library")
+load("//tensorboard/defs:defs.bzl", "tf_ng_web_test_suite", "tf_ts_library")
 
 package(default_visibility = ["//tensorboard:internal"])
 
@@ -31,5 +31,25 @@ tf_ts_library(
     strict_checks = False,
     deps = [
         "//tensorboard/components/tf_globals:tf_globals_lib",
+    ],
+)
+
+tf_ts_library(
+    name = "test_lib",
+    testonly = True,
+    srcs = [
+        "storage-test.ts",
+    ],
+    deps = [
+        ":tf_storage",
+        "//tensorboard/components/tf_globals:tf_globals_lib",
+        "@npm//@types/jasmine",
+    ],
+)
+
+tf_ng_web_test_suite(
+    name = "karma_test",
+    deps = [
+        ":test_lib",
     ],
 )
