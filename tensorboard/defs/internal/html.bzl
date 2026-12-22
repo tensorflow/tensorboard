@@ -14,7 +14,6 @@
 
 """Rule for building the HTML binary."""
 
-load("@io_bazel_rules_closure//closure:defs.bzl", "closure_js_aspect")
 load("@io_bazel_rules_closure//closure/private:defs.bzl", "WebFilesInfo", "collect_runfiles", "extract_providers", "long_path", "unfurl")  # buildifier: disable=bzl-visibility
 
 def _tb_combine_html_impl(ctx):
@@ -118,7 +117,6 @@ tb_combine_html = rule(
         ),
         "data": attr.label_list(allow_files = True),
         "deps": attr.label_list(
-            aspects = [closure_js_aspect],
             mandatory = True,
             doc = """Dependencies of `input_path` that provides `webfiles`.
                 Normally, they should be targets using `tf_web_library`s.
