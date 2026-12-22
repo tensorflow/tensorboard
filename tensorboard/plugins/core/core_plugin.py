@@ -463,8 +463,9 @@ disappearance. (default: %(default)s)\
             type=str,
             default="",
             help="""\
-[experimental] sets SQL database URI and enables DB backend mode, which is
-read-only unless --db_import is also passed.\
+Deprecated. DB backend mode was removed, so TensorBoard does not read or
+write this database. Still accepted so that existing command lines keep
+working.\
 """,
         )
 
@@ -472,9 +473,8 @@ read-only unless --db_import is also passed.\
             "--db_import",
             action="store_true",
             help="""\
-[experimental] enables DB read-and-import mode, which in combination with
---logdir imports event files into a DB backend on the fly. The backing DB is
-temporary unless --db is also passed to specify a DB path to use.\
+No effect, because DB backend mode was removed. Still accepted so that
+existing command lines keep working.\
 """,
         )
 
@@ -554,8 +554,8 @@ based routing of an ELB when the website base_url is not available e.g.
             type=int,
             default=1,
             help="""\
-The max number of threads that TensorBoard can use to reload runs. Not
-relevant for db read-only mode. Each thread reloads one run at a time.
+The max number of threads that TensorBoard can use to reload runs. Each
+thread reloads one run at a time.
 (default: %(default)s)\
 """,
         )
@@ -579,10 +579,10 @@ load just once at startup. Must be non-negative. (default: %(default)s)\
             choices=["auto", "thread", "process", "blocking"],
             help="""\
 [experimental] The mechanism to use for the background data reload task.
-The default "auto" option will conditionally use threads for legacy reloading
-and a child process for DB import reloading. The "process" option is only
-useful with DB import mode. The "blocking" option will block startup until
-reload finishes, and requires --load_interval=0. (default: %(default)s)\
+The default "auto" option uses a thread. The "process" option was only useful
+with DB import mode, which was removed. The "blocking" option will block
+startup until reload finishes, and requires --reload_interval=0.
+(default: %(default)s)\
 """,
         )
 
@@ -700,9 +700,8 @@ disable fast-loading mode. (default: false)\
             and not flags.grpc_data_provider
         ):
             raise FlagsError(
-                "A logdir or db must be specified. "
-                "For example `tensorboard --logdir mylogdir` "
-                "or `tensorboard --db sqlite:~/.tensorboard.db`. "
+                "A logdir must be specified. "
+                "For example `tensorboard --logdir mylogdir`. "
                 "Run `tensorboard --helpfull` for details and examples."
             )
         elif flags.host is not None and flags.bind_all:
