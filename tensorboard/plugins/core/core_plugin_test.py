@@ -89,7 +89,10 @@ class CorePluginFlagsTest(tf.test.TestCase):
             FakeFlags(inspect=False, logdir="/tmp", db="sqlite:foo")
         )
 
-        logdir_or_db_req = r"A logdir or db must be specified"
+        logdir_req = (
+            r"^A logdir must be specified\. "
+            r"For example `tensorboard --logdir mylogdir`\. Run "
+        )
         one_of_event_or_logdir_req = (
             r"Must specify either --logdir.*but not both.$"
         )
@@ -103,9 +106,9 @@ class CorePluginFlagsTest(tf.test.TestCase):
                     inspect=True, logdir="/tmp", event_file="/tmp/event.out"
                 )
             )
-        with self.assertRaisesRegex(ValueError, logdir_or_db_req):
+        with self.assertRaisesRegex(ValueError, logdir_req):
             loader.fix_flags(FakeFlags(inspect=False))
-        with self.assertRaisesRegex(ValueError, logdir_or_db_req):
+        with self.assertRaisesRegex(ValueError, logdir_req):
             loader.fix_flags(
                 FakeFlags(inspect=False, event_file="/tmp/event.out")
             )
