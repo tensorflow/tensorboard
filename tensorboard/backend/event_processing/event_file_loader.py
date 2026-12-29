@@ -133,6 +133,7 @@ class RawEventFileLoader:
         self._file_path = platform_util.readahead_file_path(file_path)
         self._detect_file_replacement = detect_file_replacement
         self._file_size = None
+        self._caught_up = False
         self._iterator = _make_tf_record_iterator(self._file_path)
         if self._detect_file_replacement and not hasattr(
             self._iterator, "reopen"
@@ -165,7 +166,7 @@ class RawEventFileLoader:
                     )
                     self._iterator.close()
                     self._iterator.reopen()
-                else:
+                elif self._caught_up:
                     logger.debug(
                         "Skipping attempt to poll %s since file size has not "
                         "changed (still %d)",
@@ -173,6 +174,9 @@ class RawEventFileLoader:
                         self._file_size,
                     )
                     return
+        # A caller may stop after the first event. The file size alone
+        # doesn't tell us whether we have consumed all available records.
+        self._caught_up = False
         while True:
             try:
                 yield next(self._iterator)
@@ -185,6 +189,7 @@ class RawEventFileLoader:
                 # the same point in the file since the iterator holds the offset.
                 logger.debug("Truncated record in %s (%s)", self._file_path, e)
                 break
+        self._caught_up = True
         logger.debug("No more events in %s", self._file_path)
 
     def CheckForIncreasedFileSize(self):

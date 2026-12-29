@@ -102,6 +102,22 @@ class EventFileLoaderTestBase(metaclass=abc.ABCMeta):
         loader.Load()
         self.assertEventWallTimes(loader.Load(), [1.0])
 
+    def testLoad_detectFileReplacement_resumesAfterPartialRead(self):
+        self._append_record(_make_event(wall_time=1.0))
+        self._append_record(_make_event(wall_time=2.0))
+        self._append_record(_make_event(wall_time=3.0))
+        # Advertise reopen() on the no-TF reader to enable the size check.
+        # The file never grows, so the reader should not need to reopen it.
+        with mock.patch.object(
+            event_file_loader._PyRecordReaderIterator, "reopen", create=True
+        ) as reopen:
+            loader = self._make_loader(detect_file_replacement=True)
+            # FirstEventTimestamp reads just one event before a full reload.
+            self.assertEventWallTimes([next(loader.Load())], [1.0])
+            self.assertEventWallTimes(loader.Load(), [2.0, 3.0])
+            self.assertEventWallTimes(loader.Load(), [])
+            reopen.assert_not_called()
+
     def testLoad_detectFileReplacement_simple(self):
         # This test confirms that detect_file_replacement=True doesn't break the
         # existing basic loading behavior, including for no-TF mode (where it
