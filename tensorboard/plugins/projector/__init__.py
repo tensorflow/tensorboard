@@ -19,12 +19,18 @@
 @@EmbeddingInfo
 @@EmbeddingMetadata
 @@SpriteMetadata
+@@write_sprite_image
 """
 
 
+import io
+import math
 import os
 
+import numpy as np
+
 from google.protobuf import text_format as _text_format
+from PIL import Image as _Image
 from tensorboard.compat import tf
 from tensorboard.plugins.projector import metadata as _metadata
 from tensorboard.plugins.projector.projector_config_pb2 import (  # noqa: F401
@@ -66,3 +72,112 @@ def visualize_embeddings(logdir, config):
     path = os.path.join(logdir, _metadata.PROJECTOR_FILENAME)
     with tf.io.gfile.GFile(path, "w") as f:
         f.write(config_pbtxt)
+
+
+def _to_pil_image(array):
+    """Converts a uint8 `[height, width, channels]` array to a PIL image."""
+    if array.shape[-1] == 1:
+        array = array[..., 0]
+    return _Image.fromarray(array)
+
+
+# The projector refuses sprite images larger than this in either dimension.
+_MAX_SPRITE_IMAGE_SIZE_PX = 8192
+
+
+def write_sprite_image(images, path, thumbnail_size=None):
+    """Writes a sprite image that the embedding projector can display.
+
+    The images are laid out row by row, in order, on a square grid of
+    `ceil(sqrt(N))` columns, which is the layout the projector expects.
+    Unused cells at the end are left black (or transparent for RGBA).
+
+    Example:
+
+        dims = projector.write_sprite_image(images, "logs/sprite.png", (28, 28))
+        embedding.sprite.image_path = "sprite.png"
+        embedding.sprite.single_image_dim.extend(dims)
+
+    Args:
+      images: Array-like of `N` images, of shape `[N, height, width]` for
+        grayscale or `[N, height, width, channels]` with 1, 3 or 4 channels.
+        Integer values must be in `[0, 255]`; float values must be in
+        `[0, 1]`.
+      path: Path of the PNG file to write. Any path that `tf.io.gfile`
+        supports can be used.
+      thumbnail_size: Optional `(height, width)` to resize every image to.
+        Defaults to the size of the input images.
+
+    Returns:
+      `[width, height]` of a single image in the sprite, for
+      `SpriteMetadata.single_image_dim`.
+
+    Raises:
+      ValueError: If `images` has the wrong shape, holds no images, or the
+        sprite would be larger than the projector can display.
+    """
+    images = np.asarray(images)
+    if images.ndim == 3:
+        images = images[..., np.newaxis]
+    if images.ndim != 4 or images.shape[-1] not in (1, 3, 4):
+        raise ValueError(
+            "Expected images of shape [N, height, width] or "
+            "[N, height, width, channels] with 1, 3 or 4 channels, but got "
+            "shape %s" % (images.shape,)
+        )
+    if images.shape[0] < 1:
+        raise ValueError("Expected at least one image")
+
+    if np.issubdtype(images.dtype, np.floating):
+        images = np.clip(images, 0.0, 1.0) * 255.0
+    images = np.clip(np.rint(images), 0, 255).astype(np.uint8)
+
+    if thumbnail_size is None:
+        thumb_height, thumb_width = images.shape[1], images.shape[2]
+    else:
+        thumb_height, thumb_width = (int(d) for d in thumbnail_size)
+        if thumb_height < 1 or thumb_width < 1:
+            raise ValueError(
+                "thumbnail_size must be positive, but got %r"
+                % (thumbnail_size,)
+            )
+
+    num_images = images.shape[0]
+    channels = images.shape[-1]
+    per_row = int(math.ceil(math.sqrt(num_images)))
+    sprite_height = per_row * thumb_height
+    sprite_width = per_row * thumb_width
+    if max(sprite_height, sprite_width) > _MAX_SPRITE_IMAGE_SIZE_PX:
+        raise ValueError(
+            "A sprite of %d images of %dx%d pixels would be %dx%d pixels, "
+            "but the projector shows at most %dx%d pixels. Use a smaller "
+            "thumbnail_size or fewer images."
+            % (
+                num_images,
+                thumb_width,
+                thumb_height,
+                sprite_width,
+                sprite_height,
+                _MAX_SPRITE_IMAGE_SIZE_PX,
+                _MAX_SPRITE_IMAGE_SIZE_PX,
+            )
+        )
+
+    sprite = np.zeros((sprite_height, sprite_width, channels), np.uint8)
+    for index, image in enumerate(images):
+        if image.shape[:2] != (thumb_height, thumb_width):
+            resized = _to_pil_image(image).resize(
+                (thumb_width, thumb_height), _Image.BILINEAR
+            )
+            image = np.asarray(resized).reshape(
+                thumb_height, thumb_width, channels
+            )
+        top = (index // per_row) * thumb_height
+        left = (index % per_row) * thumb_width
+        sprite[top : top + thumb_height, left : left + thumb_width] = image
+
+    buffer = io.BytesIO()
+    _to_pil_image(sprite).save(buffer, format="PNG")
+    with tf.io.gfile.GFile(path, "wb") as f:
+        f.write(buffer.getvalue())
+    return [thumb_width, thumb_height]
