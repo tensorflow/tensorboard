@@ -39,6 +39,8 @@ py_library(
     deps = [
         ":metadata",
         ":protos_all_py_pb2",
+        "//tensorboard:expect_numpy_installed",
+        "//tensorboard:expect_pillow_installed",
         "//tensorboard:expect_protobuf_installed",
         "//tensorboard/compat",
         "//tensorboard/compat:tensorflow",
@@ -52,6 +54,8 @@ py_test(
     main = "projector_api_test.py",
     deps = [
         ":projector",
+        "//tensorboard:expect_numpy_installed",
+        "//tensorboard:expect_pillow_installed",
         "//tensorboard:expect_protobuf_installed",
         "//tensorboard:expect_tensorflow_installed",
         "//tensorboard/util:test_util",
