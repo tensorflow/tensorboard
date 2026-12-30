@@ -28,10 +28,6 @@ TFE_DEVICE_PLACEMENT_SILENT = 0
 TFE_DEVICE_PLACEMENT_EXPLICIT = 0
 
 
-def __getattr__(attr):
-    return 0
-
-
 def TF_bfloat16_type():
     return 0
 
