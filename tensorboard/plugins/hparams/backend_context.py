@@ -538,7 +538,10 @@ def _find_longest_parent_path(path_set, path):
     while path not in path_set:
         if not path:
             return None
-        path = os.path.dirname(path)
+        parent = os.path.dirname(path)
+        if parent == path:
+            return None
+        path = parent
     return path
 
 
