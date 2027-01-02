@@ -307,6 +307,85 @@ class CustomScalarsPluginTest(tf.test.TestCase):
         local_plugin = self.createPlugin(os.path.join(self.logdir, "bar"))
         self.assertDictEqual({}, local_plugin.layout_impl(ctx, "exp_id"))
 
+    def testMergedLayoutCategoryAddedAfterFirstRun(self):
+        # run1 introduces category "a"; run2 introduces category "b";
+        # run3 merges an additional chart into category "b".
+        logdir = os.path.join(self.get_temp_dir(), "merged_later_category")
+        layouts = {
+            "run1": layout_pb2.Layout(
+                category=[
+                    layout_pb2.Category(
+                        title="a",
+                        chart=[
+                            layout_pb2.Chart(
+                                title="chart_a",
+                                multiline=layout_pb2.MultilineChartContent(
+                                    tag=[r"tag_a"],
+                                ),
+                            ),
+                        ],
+                    ),
+                ],
+            ),
+            "run2": layout_pb2.Layout(
+                category=[
+                    layout_pb2.Category(
+                        title="b",
+                        chart=[
+                            layout_pb2.Chart(
+                                title="chart_b1",
+                                multiline=layout_pb2.MultilineChartContent(
+                                    tag=[r"tag_b1"],
+                                ),
+                            ),
+                        ],
+                    ),
+                ],
+            ),
+            "run3": layout_pb2.Layout(
+                category=[
+                    layout_pb2.Category(
+                        title="b",
+                        chart=[
+                            layout_pb2.Chart(
+                                title="chart_b2",
+                                multiline=layout_pb2.MultilineChartContent(
+                                    tag=[r"tag_b2"],
+                                ),
+                            ),
+                        ],
+                    ),
+                ],
+            ),
+        }
+        for run, layout in layouts.items():
+            with test_util.FileWriterCache.get(
+                os.path.join(logdir, run)
+            ) as writer:
+                writer.add_summary(
+                    test_util.ensure_tb_summary_proto(summary.pb(layout))
+                )
+
+        local_plugin = self.createPlugin(logdir)
+        parsed_layout = layout_pb2.Layout()
+        json_format.Parse(
+            local_plugin.layout_impl(context.RequestContext(), "exp_id"),
+            parsed_layout,
+        )
+        expected_layout = layout_pb2.Layout(
+            category=[
+                layouts["run1"].category[0],
+                layout_pb2.Category(
+                    title="b",
+                    chart=[
+                        layouts["run2"].category[0].chart[0],
+                        layouts["run3"].category[0].chart[0],
+                    ],
+                ),
+            ],
+        )
+        self.assertProtoEquals(expected_layout, parsed_layout)
+
     def testIsActive(self):
         self.assertFalse(self.plugin.is_active())
 
