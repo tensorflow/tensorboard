@@ -21,6 +21,8 @@ import math
 import os.path
 
 import tensorflow as tf
+from werkzeug import test as werkzeug_test
+from werkzeug import wrappers
 
 from google.protobuf import text_format
 from tensorboard import context
@@ -257,6 +259,16 @@ class GraphsPluginV1Test(GraphsPluginBaseTest, tf.test.TestCase):
             if key in node.attr
         }
         self.assertEqual({"message_prefix": [b"value"]}, large_attrs)
+
+    def test_graph_route_invalid_limit_attr_size_returns_400(self):
+        plugin = self.load_plugin([_RUN_WITH_GRAPH_WITH_METADATA])
+        client = werkzeug_test.Client(plugin.graph_route, wrappers.Response)
+        response = client.get(
+            f"/graph?run={_RUN_WITH_GRAPH_WITH_METADATA[0]}&limit_attr_size=-1"
+        )
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("text/plain", response.headers["Content-Type"])
+        self.assertIn(b"limit_attr_size", response.get_data())
 
     def test_run_metadata(self):
         plugin = self.load_plugin([_RUN_WITH_GRAPH_WITH_METADATA])

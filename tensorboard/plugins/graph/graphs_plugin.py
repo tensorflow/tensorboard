@@ -314,7 +314,7 @@ class GraphsPlugin(base_plugin.TBPlugin):
                 large_attrs_key,
             )
         except ValueError as e:
-            return http_util.Respond(request, e.message, "text/plain", code=400)
+            return http_util.Respond(request, str(e), "text/plain", code=400)
         (body, mime_type) = result
         return http_util.Respond(request, body, mime_type)
 
