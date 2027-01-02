@@ -1356,6 +1356,18 @@ class BackendContextTest(tf.test.TestCase):
         )
         self.assertProtoEquals(expected_exp, actual_exp)
 
+    def test_find_longest_parent_path_absolute_missing(self):
+        self.assertIsNone(
+            backend_context._find_longest_parent_path({"/other"}, "/foo/bar")
+        )
+        self.assertIsNone(
+            backend_context._find_longest_parent_path(set(), "/foo/bar")
+        )
+        self.assertEqual(
+            backend_context._find_longest_parent_path({"/", "/other"}, "/foo"),
+            "/",
+        )
+
     def _serialized_plugin_data(self, data_oneof_field, text_protobuffer):
         oneof_type_dict = {
             DATA_TYPE_EXPERIMENT: api_pb2.Experiment,
