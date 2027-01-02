@@ -63,13 +63,19 @@ class PrCurvesPlugin(base_plugin.TBPlugin):
         runs = request.args.getlist("run")
         if not runs:
             return http_util.Respond(
-                request, "No runs provided when fetching PR curve data", 400
+                request,
+                "No runs provided when fetching PR curve data",
+                "text/plain",
+                400,
             )
 
         tag = request.args.get("tag")
         if not tag:
             return http_util.Respond(
-                request, "No tag provided when fetching PR curve data", 400
+                request,
+                "No tag provided when fetching PR curve data",
+                "text/plain",
+                400,
             )
 
         try:
