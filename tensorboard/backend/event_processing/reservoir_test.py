@@ -107,6 +107,21 @@ class ReservoirTest(tf.test.TestCase):
         self.assertEqual(len(r.Items("key1")), 4)
         self.assertEqual(len(r.Items("key2")), 8)
 
+    def testFilterItemsByFalsyKey(self):
+        r = reservoir.Reservoir(100, seed=0)
+        r.AddItem("", 10)
+        r.AddItem("keep", 99)
+        self.assertEqual(r.FilterItems(lambda x: x >= 50, key=""), 1)
+        self.assertEqual(r.Items(""), [])
+        self.assertEqual(r.Items("keep"), [99])
+
+        r_int = reservoir.Reservoir(100, seed=0)
+        r_int.AddItem(0, 10)
+        r_int.AddItem(1, 99)
+        self.assertEqual(r_int.FilterItems(lambda x: x >= 50, key=0), 1)
+        self.assertEqual(r_int.Items(0), [])
+        self.assertEqual(r_int.Items(1), [99])
+
 
 class ReservoirBucketTest(tf.test.TestCase):
     def testEmptyBucket(self):

@@ -149,7 +149,7 @@ class Reservoir:
           The number of items removed.
         """
         with self._mutex:
-            if key:
+            if key is not None:
                 if key in self._buckets:
                     return self._buckets[key].FilterItems(filterFn)
                 else:
