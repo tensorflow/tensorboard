@@ -19,6 +19,9 @@ import numpy as np
 
 from tensorboard.compat.proto import event_pb2
 from tensorboard.compat.proto import summary_pb2
+from tensorboard.compat.proto import tensor_pb2
+from tensorboard.compat.proto import tensor_shape_pb2
+from tensorboard.compat.proto import types_pb2
 from tensorboard.plugins.audio import metadata as audio_metadata
 from tensorboard.plugins.histogram import metadata as histogram_metadata
 from tensorboard.plugins.image import metadata as image_metadata
@@ -157,4 +160,13 @@ def _migrate_scalar_value(value):
         display_name=value.metadata.display_name or value.tag,
         description=value.metadata.summary_description,
     )
-    return make_summary(value.tag, summary_metadata, scalar_value)
+    # Build the tensor directly: this is what `make_tensor_proto` returns
+    # for a Python float, and this function runs once per logged scalar.
+    tensor_proto = tensor_pb2.TensorProto(
+        dtype=types_pb2.DT_FLOAT,
+        tensor_shape=tensor_shape_pb2.TensorShapeProto(),
+        float_val=[scalar_value],
+    )
+    return summary_pb2.Summary.Value(
+        tag=value.tag, metadata=summary_metadata, tensor=tensor_proto
+    )
