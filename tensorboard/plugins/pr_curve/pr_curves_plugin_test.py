@@ -21,6 +21,8 @@ import os.path
 
 import numpy as np
 import tensorflow as tf
+from werkzeug import test as werkzeug_test
+from werkzeug import wrappers
 
 from tensorboard import context
 from tensorboard.backend.event_processing import (
@@ -297,6 +299,20 @@ class PrCurvesPluginTest(tf.test.TestCase):
                 ["non_existent_run"],
                 "blue/pr_curves",
             )
+
+    def testPrCurvesRouteMissingParamsReturns400(self):
+        client = werkzeug_test.Client(
+            self.plugin.pr_curves_route, wrappers.Response
+        )
+        response = client.get("/pr_curves")
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("text/plain", response.headers["Content-Type"])
+        self.assertIn(b"No runs provided", response.get_data())
+
+        response = client.get("/pr_curves?run=colors")
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("text/plain", response.headers["Content-Type"])
+        self.assertIn(b"No tag provided", response.get_data())
 
     def testPluginIsNotActive(self):
         """Tests that the plugin is inactive when no relevant data exists."""
