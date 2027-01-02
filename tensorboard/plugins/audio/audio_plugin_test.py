@@ -177,6 +177,14 @@ class AudioPluginTest(tf.test.TestCase):
         self.assertEqual(1, entry["step"])
         urllib.parse.parse_qs(entry["query"])  # should parse
 
+    def testAudioRouteOutOfRangeSampleIsOmitted(self):
+        """Steps without the requested sample index should be omitted."""
+        response = self.server.get(
+            "/data/plugin/audio/audio?run=foo&tag=baz/audio/0&sample=1"
+        )
+        self.assertEqual(200, response.status_code)
+        self.assertEqual([], self._DeserializeResponse(response.get_data()))
+
     def testNewStyleAudioRoute(self):
         """Tests that the /audio routes returns correct new-style data."""
         response = self.server.get(
