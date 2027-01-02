@@ -306,8 +306,9 @@ class CustomScalarsPlugin(base_plugin.TBPlugin):
                         )
                     else:
                         # This category has not been seen before.
-                        merged_layout.category.add().MergeFrom(category)
-                        title_to_category[category.title] = category
+                        new_category = merged_layout.category.add()
+                        new_category.MergeFrom(category)
+                        title_to_category[category.title] = new_category
             else:
                 # This is the first layout encountered.
                 merged_layout = layout_proto
